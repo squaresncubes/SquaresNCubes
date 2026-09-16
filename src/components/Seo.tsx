@@ -5,20 +5,24 @@ const SITE_URL = 'https://thesquaresncubes.in';
 
 const pages: Record<string, { title: string; description: string; robots?: string }> = {
   '/': {
-    title: 'Architecture & Interior Design Studio in Bangalore | Squares N Cubes',
-    description: 'Squares N Cubes is an architecture and interior design studio in Bangalore serving clients across India. Explore bespoke residential, commercial and hospitality spaces.',
+    title: 'Squares N Cubes | Architecture & Interior Design in Hyderabad and Bangalore',
+    description: 'Squares N Cubes is an architecture and interior design studio serving Hyderabad, Bangalore and clients across India. Explore bespoke residential, commercial and hospitality spaces.',
   },
   '/portfolio': {
     title: 'Architecture & Interior Design Projects | Squares N Cubes',
-    description: 'Explore residential architecture, villa, apartment, office, restaurant, café and commercial interior design projects by Squares N Cubes.',
+    description: 'Explore residential architecture, villa, apartment, office, restaurant, café and commercial interior design projects by Squares N Cubes in Hyderabad, Bangalore and across India.',
   },
   '/services': {
     title: 'Architecture & Interior Design Services | Squares N Cubes',
-    description: 'End-to-end architectural design, interior design, planning, 3D visualisation and project management for residential and commercial projects across India.',
+    description: 'End-to-end architectural design, interior design, planning, 3D visualisation and project management for Hyderabad, Bangalore and projects across India.',
   },
   '/contact': {
-    title: 'Contact an Architect in Bangalore | Squares N Cubes',
-    description: 'Start your residential or commercial architecture and interior design project with Squares N Cubes. Contact our Bangalore studio for a consultation.',
+    title: 'Contact Squares N Cubes | Hyderabad & Bangalore Design Studio',
+    description: 'Start your residential or commercial architecture and interior design project with Squares N Cubes. Contact our studio for a consultation in Hyderabad, Bangalore or across India.',
+  },
+  '/hyderabad-interior-design': {
+    title: 'Interior Design in Hyderabad | Squares N Cubes',
+    description: 'Squares N Cubes creates considered residential and commercial interiors in Hyderabad, from space planning and material selection to lighting and project management.',
   },
 };
 

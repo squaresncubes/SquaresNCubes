@@ -9,6 +9,7 @@ import { Home } from './pages/Home';
 import { Portfolio } from './pages/Portfolio';
 import { Services } from './pages/Services';
 import { Contact } from './pages/Contact';
+import { HyderabadInteriorDesign } from './pages/HyderabadInteriorDesign';
 
 import { useRef, useEffect } from 'react';
 
@@ -49,6 +50,7 @@ function AnimatedRoutes() {
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/services" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/hyderabad-interior-design" element={<HyderabadInteriorDesign />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <motion.div
