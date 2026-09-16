@@ -1,6 +1,6 @@
 import { Component, Suspense, useMemo, useRef, type ReactNode } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Float, MeshReflectorMaterial, useTexture } from '@react-three/drei';
+import { Environment, MeshReflectorMaterial, useTexture } from '@react-three/drei';
 import type { MotionValue } from 'framer-motion';
 import * as THREE from 'three';
 import office from '../../assets/Commercial/Office/E.png';
@@ -92,12 +92,12 @@ function ProjectPlane({ texture, position, rotation, index, progress, start }: {
     useFrame(({ size }) => {
         const p = progress.get();
         const local = THREE.MathUtils.smoothstep(p, start, start + 0.10);
-        const fadeOut = index === 2 ? 1 : 1 - THREE.MathUtils.smoothstep(p, index === 0 ? 0.50 : 0.72, index === 0 ? 0.56 : 0.78);
+        const fadeOut = index === 2 ? 1 : 1 - THREE.MathUtils.smoothstep(p, index === 0 ? 0.59 : 0.80, index === 0 ? 0.64 : 0.85);
         if (group.current) {
             group.current.visible = local * fadeOut > 0.002;
-            group.current.position.y = position[1] + (1 - local) * 1.35;
             const responsiveScale = size.width < 600 ? 0.62 : 1;
-            group.current.scale.setScalar((0.84 + local * 0.16) * responsiveScale);
+            group.current.position.set(...position);
+            group.current.scale.setScalar(responsiveScale);
         }
         if (imageMaterial.current) imageMaterial.current.opacity = local * fadeOut;
         if (backingMaterial.current) backingMaterial.current.opacity = local * fadeOut;
@@ -106,13 +106,11 @@ function ProjectPlane({ texture, position, rotation, index, progress, start }: {
     const aspect = image?.width && image?.height ? image.width / image.height : 1.6;
     const imageWidth = 3.3;
     const imageHeight = imageWidth / aspect;
-    return <Float speed={0.7 + index * 0.12} rotationIntensity={0.055} floatIntensity={0.08}>
-        <group ref={group} position={position} rotation={rotation} visible={false}>
+    return <group ref={group} position={position} rotation={rotation} visible={false}>
             <mesh position={[0, 0, -0.08]} castShadow><boxGeometry args={[imageWidth + 0.2, imageHeight + 0.2, 0.12]} /><meshStandardMaterial ref={backingMaterial} color="#101713" roughness={0.7} transparent opacity={0} /></mesh>
             <mesh><planeGeometry args={[imageWidth, imageHeight]} /><meshBasicMaterial ref={imageMaterial} map={texture} toneMapped={false} transparent opacity={0} side={THREE.DoubleSide} /></mesh>
             <mesh position={[-imageWidth / 2 - 0.04, -imageHeight / 2 - 0.08, 0.04]}><sphereGeometry args={[0.055, 16, 16]} /><meshStandardMaterial color="#d6a15c" metalness={0.75} roughness={0.22} emissive="#6a3b16" emissiveIntensity={0.35} /></mesh>
-        </group>
-    </Float>;
+    </group>;
 }
 
 function DrawingLines() {
@@ -163,20 +161,21 @@ function SpatialFilm({ progress, still }: { progress: MotionValue<number>; still
     textures.forEach((texture) => { texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8; });
     useFrame(({ camera, pointer, size }) => {
         const p = progress.get();
-        const travel = THREE.MathUtils.clamp((p - 0.34) / 0.66, 0, 1);
         const smooth = (v: number) => THREE.MathUtils.smoothstep(v, 0, 1);
         portals.current?.children.forEach((portal, i) => {
-            const local = smooth(THREE.MathUtils.clamp((p - 0.28 - i * 0.055) / 0.2, 0, 1));
+            // Build the corridor before the camera reaches the first artwork.
+            // After that, the frames remain fixed and forward motion comes only
+            // from the camera, avoiding the old "bars rising" effect.
+            const local = smooth(THREE.MathUtils.clamp((p - 0.17 - i * 0.018) / 0.11, 0, 1));
             portal.visible = local > 0.001;
-            portal.scale.y = 0.04 + local * 0.96;
-            portal.position.y = (1 - local) * -1.8;
-            portal.rotation.z = (1 - local) * (i % 2 ? -0.08 : 0.08);
+            portal.scale.y = 0.08 + local * 0.92;
+            portal.position.y = (1 - local) * -0.45;
+            portal.rotation.z = (1 - local) * (i % 2 ? -0.035 : 0.035);
         });
         slabs.current?.children.forEach((slab, i) => {
-            slab.visible = p > 0.30 && p < 0.38;
-            const local = smooth(THREE.MathUtils.clamp((travel - (0.1 + i * 0.08)) / 0.24, 0, 1));
-            slab.position.x = (i % 2 ? 1 : -1) * (5.7 - local * 1.9);
-            slab.rotation.z = (1 - local) * (i % 2 ? 0.12 : -0.12);
+            slab.visible = p > 0.19;
+            slab.position.x = (i % 2 ? 1 : -1) * 3.8;
+            slab.rotation.z = 0;
         });
 
         // Frame each complete image, including portrait screens, rather than
@@ -191,12 +190,36 @@ function SpatialFilm({ progress, still }: { progress: MotionValue<number>; still
             const distance = Math.max(halfHeight / tangent, halfWidth / (tangent * size.width / size.height)) * 1.65;
             return { position: new THREE.Vector3(center[0], center[1], center[2] + distance), target: new THREE.Vector3(...center) };
         });
+        const lateral = size.width < 600 ? 0.52 : 1;
         const intro = { position: new THREE.Vector3(0, 2.1, 10), target: new THREE.Vector3(0, 2.1, 4) };
+        const firstRight = {
+            position: new THREE.Vector3(2.35 * lateral, 1.95, 0.65),
+            target: new THREE.Vector3(...centers[0]),
+        };
+        const secondLeft = {
+            position: new THREE.Vector3(-2.25 * lateral, 1.95, -5.1),
+            target: new THREE.Vector3(...centers[1]),
+        };
+        const thirdRight = {
+            position: new THREE.Vector3(2.15 * lateral, 1.95, -11.1),
+            target: new THREE.Vector3(...centers[2]),
+        };
+        const downwardExit = {
+            position: new THREE.Vector3(2.35 * lateral, 0.45, -15.6),
+            target: new THREE.Vector3(0.35 * lateral, -0.2, -19),
+        };
         const keys = [
-            { p: 0, ...intro }, { p: 0.30, ...intro },
-            { p: 0.42, ...stops[0] }, { p: 0.50, ...stops[0] },
-            { p: 0.64, ...stops[1] }, { p: 0.72, ...stops[1] },
-            { p: 0.86, ...stops[2] }, { p: 1, ...stops[2] },
+            { p: 0, ...intro }, { p: 0.25, ...intro },
+            // Approach and read image one, then step right and walk past it.
+            { p: 0.39, ...stops[0] }, { p: 0.45, ...stops[0] },
+            { p: 0.55, ...firstRight },
+            // Re-centre on image two, pass on its left, then weave back right.
+            { p: 0.66, ...stops[1] }, { p: 0.71, ...stops[1] },
+            { p: 0.79, ...secondLeft },
+            { p: 0.90, ...stops[2] }, { p: 0.95, ...thirdRight },
+            // Leave the final artwork behind without snapping back to centre:
+            // keep walking forward while the camera gently drops toward the floor.
+            { p: 1, ...downwardExit },
         ];
         const next = keys.findIndex((key) => key.p >= p);
         const upper = Math.max(1, next < 0 ? keys.length - 1 : next);
@@ -216,9 +239,9 @@ function SpatialFilm({ progress, still }: { progress: MotionValue<number>; still
         <LogoBreak progress={progress} />
         <group ref={portals}>{portalDepths.slice(3).map((z, i) => <Portal key={z} z={z} index={i + 3} />)}</group>
         <group>
-            <ProjectPlane texture={textures[0]} position={[-1.2, 1.85, -0.35]} rotation={[0, 0.2, 0]} index={0} progress={progress} start={0.25} />
-            <ProjectPlane texture={textures[1]} position={[1.15, 1.85, -6.25]} rotation={[0, -0.2, 0]} index={1} progress={progress} start={0.5} />
-            <ProjectPlane texture={textures[2]} position={[-1.1, 1.85, -12.25]} rotation={[0, 0.18, 0]} index={2} progress={progress} start={0.73} />
+            <ProjectPlane texture={textures[0]} position={[-1.2, 1.85, -0.35]} rotation={[0, 0.2, 0]} index={0} progress={progress} start={0.24} />
+            <ProjectPlane texture={textures[1]} position={[1.15, 1.85, -6.25]} rotation={[0, -0.2, 0]} index={1} progress={progress} start={0.49} />
+            <ProjectPlane texture={textures[2]} position={[-1.1, 1.85, -12.25]} rotation={[0, 0.18, 0]} index={2} progress={progress} start={0.72} />
         </group>
         <group ref={slabs}>
             {[-1, -4, -7, -10].map((z, i) => <mesh key={z} position={[i % 2 ? 4 : -4, 1.25 + (i % 2) * 1.15, z]} castShadow><boxGeometry args={[3.1, 0.1, 1.4]} /><meshStandardMaterial color={i % 2 ? '#d4d1c7' : '#26332b'} roughness={0.62} metalness={0.08} /></mesh>)}

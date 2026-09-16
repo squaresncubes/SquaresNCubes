@@ -1,50 +1,80 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { AnimatePresence, motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
-import { CubeScene } from '../components/3d/CubeScene';
 import house from '../assets/Residential/Modern Luxury House/A.png';
 import villa from '../assets/Residential/Tropical Villa/A.png';
 import cafe from '../assets/Commercial/Cafe/A.png';
 
+const CubeScene = lazy(() => import('../components/3d/CubeScene').then((module) => ({ default: module.CubeScene })));
+
 const work = [
-    { title: 'Tropical Villa', category: 'Residential', image: villa, id: 'tropical-villa' },
-    { title: 'Modern Luxury House', category: 'Residential', image: house, id: 'modern-luxury-house' },
-    { title: 'Café', category: 'Commercial', image: cafe, id: 'cafe' },
+    {
+        title: 'Tropical Villa', category: 'Residential', image: villa, id: 'tropical-villa',
+        kicker: 'A climate-conscious retreat', statement: 'Where shade, breeze and landscape become architecture.',
+        description: 'Deep overhangs, tactile natural materials and framed garden views turn everyday living into a quiet tropical ritual. Every room opens to light without surrendering comfort or privacy.',
+        meta: 'Residence · Courtyard living',
+    },
+    {
+        title: 'Modern Luxury House', category: 'Residential', image: house, id: 'modern-luxury-house',
+        kicker: 'Precision with warmth', statement: 'Monumental lines. Remarkably human rooms.',
+        description: 'A confident composition of stone, glass and shadow gives the home its presence. Inside, generous proportions are softened by warm finishes, filtered daylight and spaces made for gathering.',
+        meta: 'Residence · Contemporary living',
+    },
+    {
+        title: 'Café', category: 'Commercial', image: cafe, id: 'cafe',
+        kicker: 'Hospitality in every detail', statement: 'A café designed to slow the city down.',
+        description: 'Layered light, intimate seating and a memorable material palette create a destination that feels lively at the counter and unhurried at the table—an interior made for return visits.',
+        meta: 'Hospitality · Social interior',
+    },
 ];
 
-function WorkScene({ project, index }: { project: typeof work[number]; index: number }) {
+function ProjectTeaser({ project, index, onActive }: { project: typeof work[number]; index: number; onActive: (index: number) => void }) {
     const ref = useRef<HTMLElement>(null);
-    const reduced = useReducedMotion();
-    const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-    const imageX = useTransform(scrollYProgress, [0, 0.5, 1], index % 2 ? ['11%', '0%', '-7%'] : ['-11%', '0%', '7%']);
-    const imageY = useTransform(scrollYProgress, [0, 0.5, 1], ['8%', '0%', '-7%']);
-    const imagePan = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
-    const rotateY = useTransform(scrollYProgress, [0, 0.5, 1], index % 2 ? [-6, 0, 4] : [6, 0, -4]);
-    const copyY = useTransform(scrollYProgress, [0, 0.5, 1], [65, 0, -55]);
-    const underlayY = useTransform(scrollYProgress, [0, 1], [45, -35]);
+    const isActive = useInView(ref, { margin: '-38% 0px -38% 0px', amount: 0.15 });
+    useEffect(() => { if (isActive) onActive(index); }, [index, isActive, onActive]);
     return (
-        <section ref={ref} className={`work-scene ${index % 2 ? 'is-right' : 'is-left'}`}>
-            <motion.div className="work-underlay" style={reduced ? {} : { y: underlayY }}><span>0{index + 1}</span></motion.div>
-            <motion.div className="work-image-layer" style={reduced ? {} : { x: imageX, y: imageY, rotateY }}>
-                <motion.img src={project.image} alt={project.title} loading="lazy" style={reduced ? {} : { y: imagePan }} />
-                <div className="work-shade" />
-            </motion.div>
-            <motion.div className="work-caption work-copy-layer" style={reduced ? {} : { y: copyY }}>
-                <span className="scene-index">0{index + 1} / {project.category}</span>
-                <Link to={`/portfolio?sector=${project.category}&project=${project.id}`}>
-                    <h2>{project.title}</h2><ArrowUpRight aria-hidden="true" />
-                </Link>
-            </motion.div>
-        </section>
+        <article ref={ref} className={`project-teaser ${isActive ? 'is-active' : ''}`}>
+            <div className="teaser-mobile-media"><img src={project.image} alt={`${project.title} architecture and interior design project`} loading="lazy" /></div>
+            <span className="scene-index">{project.category}</span>
+            <p className="work-kicker">{project.kicker}</p>
+            <h2>{project.title}</h2>
+            <h3>{project.statement}</h3>
+            <p className="work-description">{project.description}</p>
+            <div className="work-meta"><span>{project.meta}</span><Link to={`/portfolio?sector=${project.category}&project=${project.id}`}>View project <ArrowUpRight aria-hidden="true" /></Link></div>
+        </article>
     );
+}
+
+function FeaturedProjects() {
+    const [active, setActive] = useState(0);
+    const reduced = useReducedMotion();
+    const project = work[active];
+    return <section className="project-teasers">
+        <div className="teaser-copy-column">
+            {work.map((item, index) => <ProjectTeaser key={item.id} project={item} index={index} onActive={setActive} />)}
+        </div>
+        <aside className="teaser-image-column" aria-live="polite">
+            <div className="teaser-sticky">
+                <AnimatePresence mode="wait" initial={false}>
+                    <motion.figure key={project.id}
+                        initial={reduced ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={reduced ? undefined : { opacity: 0 }}
+                        transition={{ duration: reduced ? 0 : 0.42, ease: 'easeOut' }}>
+                        <img src={project.image} alt={`${project.title} architecture and interior design project`} />
+                        <figcaption>{project.title}</figcaption>
+                    </motion.figure>
+                </AnimatePresence>
+            </div>
+        </aside>
+    </section>;
 }
 
 export function Home() {
     const journey = useRef<HTMLElement>(null);
     const reduced = useReducedMotion();
-    const [paused, setPaused] = useState(false);
     const { scrollYProgress } = useScroll({ target: journey, offset: ['start start', 'end end'] });
     // Complete the story while the stage is still pinned. A spring here lags
     // behind fast native scrolling and continues animating after sticky releases.
@@ -103,7 +133,11 @@ export function Home() {
             <div className="spatial-home">
                 <section ref={journey} className={`architecture-journey ${reduced ? 'reduced-journey' : ''}`}>
                     <div className="architecture-stage">
-                        <div className="residence-canvas"><CubeScene progress={smoothProgress} still={paused || !!reduced} /></div>
+                        <div className="residence-canvas">
+                            <Suspense fallback={<div className="scene-fallback-grid" />}>
+                                <CubeScene progress={smoothProgress} still={!!reduced} />
+                            </Suspense>
+                        </div>
                         <div className="stage-vignette" />
                         <motion.div className="architecture-title" style={{ y: reduced ? 0 : titleY, opacity: titleOpacity }}>
                             <span className="scene-index">Squares N Cubes / Architecture & interiors</span>
@@ -126,20 +160,15 @@ export function Home() {
                         </motion.div>
                         <div className="stage-bottom">
                             <span className="scene-index"><ArrowDown size={13} /> Scroll to explore</span>
-                            <span className="concept-caption">Spatial film / scroll to move</span>
-                            <button onClick={() => setPaused(!paused)} aria-label={paused ? 'Enable pointer motion' : 'Pause pointer motion'} title={paused ? 'Enable pointer motion' : 'Pause pointer motion'}>
-                                {paused ? <Play size={14} /> : <Pause size={14} />}
-                            </button>
                         </div>
                         <motion.div className="journey-progress" style={{ width: progressWidth }} />
                     </div>
                 </section>
                 <section className="work-intro">
-                    <span className="scene-index">Selected work / 01—03</span>
                     <h2>Places to live.<br />Spaces to feel.</h2>
                     <Link to="/portfolio">All projects <ArrowUpRight size={19} /></Link>
                 </section>
-                {work.map((project, index) => <WorkScene key={project.id} project={project} index={index} />)}
+                <FeaturedProjects />
             </div>
         </Layout>
     );

@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   background: #0b0b0a;
 }
 
@@ -368,37 +369,40 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .chapter-center { left: 50%; top: 15%; transform: translateX(-50%); text-align: center; }
 .chapter-low { top: auto; bottom: 16%; left: 6%; }
 .chapter-final { top: 38%; }
-.stage-bottom { position: absolute; bottom: 28px; left: 4%; right: 4%; display: flex; justify-content: space-between; align-items: center; color: #f1eee7; }
+.stage-bottom { position: absolute; bottom: 28px; left: 4%; right: 4%; display: flex; align-items: center; color: #f1eee7; }
 .stage-bottom .scene-index { display: flex; align-items: center; gap: 10px; }
-.stage-bottom button { border: 1px solid #f1eee750; border-radius: 50%; height: 36px; width: 36px; display: grid; place-items: center; cursor: pointer; }
-.concept-caption { font-size: 10px; letter-spacing: .04em; }
 .journey-progress { position: absolute; bottom: 0; height: 3px; background: #d9a765; }
 .scene-fallback-grid { position: absolute; inset: 0; background-color: #141b17; background-image: linear-gradient(#d9a76518 1px, transparent 1px), linear-gradient(90deg, #d9a76518 1px, transparent 1px); background-size: 64px 64px; }
-.work-intro { display: grid; grid-template-columns: 1fr 1.7fr auto; align-items: end; gap: 30px; padding: 100px 4% 50px; }
+.work-intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; padding: 100px 4% 50px; }
 .work-intro h2 { font-size: clamp(30px, 4vw, 62px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
 .work-intro a { display: flex; align-items: center; gap: 16px; font-size: 12px; }
-.work-scene { height: 96svh; min-height: 650px; position: relative; perspective: 1700px; overflow: hidden; background: #171a18; }
-.work-underlay { position: absolute; top: 20%; left: 11%; width: min(72vw, 1040px); height: min(60svh, 610px); background: #222a24; transform: translateZ(-80px); }
-.work-underlay span { position: absolute; right: 24px; top: 20px; color: #ffffff1d; font-size: clamp(70px, 12vw, 170px); line-height: 1; letter-spacing: -.08em; }
-.work-image-layer { position: absolute; top: 14%; left: 6%; width: min(76vw, 1100px); height: min(62svh, 640px); overflow: hidden; transform-style: preserve-3d; box-shadow: 0 42px 90px #05080570; }
-.work-scene.is-right .work-underlay { left: auto; right: 11%; }
-.work-scene.is-right .work-image-layer { left: auto; right: 6%; }
-.work-image-layer > img { position: absolute; width: 100%; height: 114%; top: -7%; object-fit: cover; }
-.work-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 55%, #07110999); }
-.work-caption { position: absolute; z-index: 2; bottom: 11%; left: 9%; width: min(74vw, 1080px); pointer-events: none; }
-.work-caption a { pointer-events: auto; }
-.work-scene.is-right .work-caption { left: auto; right: 9%; text-align: right; }
-.work-caption a { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
-.work-scene.is-right .work-caption a { flex-direction: row-reverse; }
-.work-caption h2 { font-size: clamp(40px, 5.8vw, 88px); font-weight: 400; line-height: .97; letter-spacing: -.06em; max-width: 85%; text-shadow: 0 8px 24px #07100980; }
-.work-scene.is-right .work-caption h2 { margin-left: auto; }
-.work-caption svg { height: 48px; width: 48px; transition: transform .3s; }
-.work-caption a:hover svg { transform: translate(5px, -5px); }
+.project-teasers { position: relative; max-width: 1500px; margin: 0 auto; padding: 0 clamp(28px, 5vw, 76px); display: grid; grid-template-columns: minmax(300px, .78fr) minmax(420px, 1.22fr); gap: clamp(50px, 8vw, 130px); border-top: 1px solid #eef2e414; background: #171a18; }
+.teaser-copy-column { min-width: 0; }
+.project-teaser { min-height: 86svh; max-width: 520px; padding: clamp(80px, 10vh, 120px) 0; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid #eef2e414; opacity: .26; transition: opacity .45s ease; }
+.project-teaser:first-child { border-top: 0; }
+.project-teaser.is-active { opacity: 1; }
+.project-teaser .scene-index { color: #c8aa7c; }
+.work-kicker { margin-top: 22px; color: #9da69a; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.project-teaser h2 { margin-top: 9px; font-size: clamp(46px, 5vw, 78px); font-weight: 400; line-height: .92; letter-spacing: -.062em; }
+.project-teaser h3 { margin-top: 24px; color: #e8e5dc; font-family: Georgia, "Times New Roman", serif; font-size: clamp(21px, 2vw, 30px); font-weight: 400; line-height: 1.14; letter-spacing: -.032em; }
+.work-description { margin-top: 19px; color: #a7afa4; font-size: 13px; line-height: 1.72; }
+.work-meta { margin-top: 27px; padding-top: 16px; border-top: 1px solid #edf0e523; display: flex; justify-content: space-between; align-items: center; gap: 18px; color: #879184; font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+.work-meta a { display: flex; align-items: center; gap: 10px; color: #e8ebe3; transition: color .25s; }
+.work-meta a:hover { color: #d0a56a; }
+.work-meta svg { width: 14px; height: 14px; transition: transform .25s; }
+.work-meta a:hover svg { transform: translate(3px, -3px); }
+.teaser-image-column { min-width: 0; }
+.teaser-sticky { position: sticky; top: 76px; height: calc(100svh - 76px); display: grid; place-items: center; }
+.teaser-sticky figure { position: relative; width: min(46vw, 680px); height: min(64svh, 610px); margin: 0; overflow: hidden; background: #202620; box-shadow: 0 32px 80px #05080566; }
+.teaser-sticky figure::after { position: absolute; inset: 0; content: ""; border: 1px solid #f3eee51c; pointer-events: none; }
+.teaser-sticky img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.teaser-sticky figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 54px 20px 18px; color: #f0eee8; background: linear-gradient(transparent, #090c09c9); font-size: 9px; letter-spacing: .13em; text-align: right; text-transform: uppercase; }
+.teaser-mobile-media { display: none; }
 .studio-end { padding: 130px 7%; }
 .studio-end > a { display: block; font-size: clamp(54px, 8vw, 120px); font-weight: 400; letter-spacing: -.07em; line-height: 1; margin: 35px 0; position: relative; }
 .studio-end > a svg { position: absolute; right: 5%; top: 15%; width: 65px; height: 65px; }
 .studio-links { display: flex; gap: 40px; font-size: 13px; }
-.route-curtain { position: fixed; inset: 0; background: #c8c5bb; z-index: 100; pointer-events: none; transform-origin: top; }
+.route-curtain { position: fixed; inset: 0; background: #c8c5bb; z-index: 100; pointer-events: none; transform: translateZ(0); backface-visibility: hidden; will-change: transform; contain: paint; }
 a:focus-visible, button:focus-visible { outline: 2px solid #a9bfaa; outline-offset: 5px; }
 @media(max-width: 767px) {
   .architecture-journey { height: 1000svh; }
@@ -410,15 +414,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a9bfaa; outline-offs
   .chapter-center { left: 50%; top: 14%; }
   .chapter-low { top: auto; bottom: 18%; }
   .chapter-final { top: 34%; }
-  .concept-caption { display: none; }
   .work-intro { padding: 65px 6% 25px; grid-template-columns: 1fr; }
-  .work-scene { height: 78svh; min-height: 520px; }
-  .work-underlay { top: 20%; left: 8% !important; right: auto !important; width: 84vw; height: 54svh; }
-  .work-image-layer { top: 13%; left: 4% !important; right: auto !important; width: 88vw; height: 55svh; }
-  .work-caption, .work-scene.is-right .work-caption { left: 7%; right: auto; bottom: 10%; width: 86vw; text-align: left; }
-  .work-scene.is-right .work-caption a { flex-direction: row; }
-  .work-caption h2 { font-size: 48px; }
-  .work-caption svg { width: 30px; }
+  .project-teasers { display: block; padding: 0 6%; }
+  .teaser-image-column { display: none; }
+  .project-teaser { min-height: 0; max-width: none; padding: 70px 0 82px; opacity: 1; }
+  .teaser-mobile-media { display: block; width: 100%; aspect-ratio: 1.25; margin-bottom: 32px; overflow: hidden; background: #202620; }
+  .teaser-mobile-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .work-kicker { margin-top: 14px; }
+  .project-teaser h2 { margin-top: 6px; font-size: clamp(42px, 12vw, 59px); }
+  .project-teaser h3 { margin-top: 15px; font-size: 21px; }
+  .work-description { margin-top: 13px; font-size: 12px; line-height: 1.62; }
+  .work-meta { margin-top: 18px; padding-top: 13px; }
   .studio-end { padding: 85px 6%; }
   .studio-end > a svg { width: 32px; right: 0; }
 }
