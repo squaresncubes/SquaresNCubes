@@ -169,15 +169,6 @@ export function Home() {
                     <Link to="/portfolio">All projects <ArrowUpRight size={19} /></Link>
                 </section>
                 <FeaturedProjects />
-                <section className="work-intro" aria-labelledby="service-areas-heading">
-                    <span className="scene-index">Architecture / Interiors / India</span>
-                    <h2 id="service-areas-heading">Architecture and interior design<br />in Hyderabad and Bangalore.</h2>
-                    <p className="max-w-2xl text-gray-400 text-lg leading-relaxed mt-6">
-                        Squares N Cubes is an architecture and interior design studio creating thoughtful homes,
-                        workplaces and hospitality spaces in Hyderabad, Bangalore and across India.
-                    </p>
-                    <Link to="/hyderabad-interior-design" className="inline-flex mt-8">Explore Hyderabad interiors <ArrowUpRight size={19} /></Link>
-                </section>
             </div>
         </Layout>
     );
