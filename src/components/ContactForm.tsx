@@ -1,19 +1,33 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { services } from '../lib/services';
 
-const projectTypes = ['Residential', 'Commercial', 'Hospitality', 'Other'];
+const projectTypes = ['Residential', 'Commercial', 'Hospitality', 'Digital', 'Other'];
+const digitalStages = ['Just an idea', 'Prototype ready', 'Design underway', 'Already live'];
 const projectStages = ['Just an idea', 'Site selected', 'Design underway', 'Ready to execute'];
 const timelines = ['0–3 months', '3–6 months', '6–12 months', 'Flexible'];
 
 export function ContactForm() {
+    const [params] = useSearchParams();
+    const service = services.find(item => item.id === params.get('service'));
     const [step, setStep] = useState(0);
-    const [formData, setFormData] = useState({ type: '', location: '', stage: '', timeline: '', name: '', email: '', message: '' });
+    const [formData, setFormData] = useState({
+        type: service?.category === 'Digital' ? 'Digital' : '',
+        location: '', stage: '', timeline: '', name: '', email: '', message: '',
+    });
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
 
+    const digital = formData.type === 'Digital';
+    const selectedService = service?.category === (digital ? 'Digital' : 'Spatial') ? service : null;
+    const stages = digital ? digitalStages : projectStages;
+    const selectType = (type: string) => {
+        setFormData(current => ({ ...current, type, stage: digital === (type === 'Digital') ? current.stage : '' }));
+    };
     const setField = (name: string, value: string) => setFormData((current) => ({ ...current, [name]: value }));
-    const canContinue = step === 0 ? Boolean(formData.type && formData.location.trim()) : Boolean(formData.stage && formData.timeline && formData.message.trim());
+    const canContinue = step === 0 ? Boolean(formData.type && (digital || formData.location.trim())) : Boolean(formData.stage && formData.timeline && formData.message.trim());
 
     const handleSubmit = async (event: FormEvent) => {
         event.preventDefault();
@@ -31,7 +45,14 @@ export function ContactForm() {
 
         setStatus('loading');
         setErrorMessage('');
-        const structuredMessage = `Project type: ${formData.type}\nLocation: ${formData.location}\nCurrent stage: ${formData.stage}\nPreferred start: ${formData.timeline}\n\nProject brief:\n${formData.message}`;
+        const structuredMessage = [
+            `Project type: ${formData.type}`,
+            selectedService && `Service: ${selectedService.title}`,
+            !digital && `Location: ${formData.location}`,
+            `Current stage: ${formData.stage}`,
+            `Preferred start: ${formData.timeline}`,
+            `\nProject brief:\n${formData.message}`,
+        ].filter(Boolean).join('\n');
 
         try {
             const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: formData.name, email: formData.email, message: structuredMessage }) });
@@ -50,24 +71,29 @@ export function ContactForm() {
         <div className="brief-progress"><span>0{step + 1}</span><div>{[0, 1, 2].map((item) => <i key={item} className={item <= step ? 'is-active' : ''} />)}</div><small>03</small></div>
         <div className="brief-step-frame">
             {step === 0 && <div className="brief-step">
-                <span className="brief-step-kicker">Begin with the essentials</span>
+                <span className="brief-step-kicker">{selectedService?.title ?? 'Begin with the essentials'}</span>
                 <h2>What are we shaping?</h2>
-                <div className="brief-choices">{projectTypes.map((type) => <button type="button" key={type} aria-pressed={formData.type === type} onClick={() => setField('type', type)}>{type}</button>)}</div>
-                <label className="brief-line-field"><span>Project location</span><input value={formData.location} onChange={(event) => setField('location', event.target.value)} placeholder="City / neighbourhood" /></label>
+                <div className="brief-choices">{projectTypes.map((type) => <button type="button" key={type} aria-pressed={formData.type === type} onClick={() => selectType(type)}>{type}</button>)}</div>
+                {!digital && <label className="brief-line-field"><span>Project location</span><input value={formData.location} onChange={(event) => setField('location', event.target.value)} placeholder="City / neighbourhood" /></label>}
             </div>}
             {step === 1 && <div className="brief-step">
                 <span className="brief-step-kicker">Set the coordinates</span>
                 <h2>Where does the idea stand?</h2>
-                <div className="brief-choice-group"><span>Current stage</span><div className="brief-choices">{projectStages.map((stage) => <button type="button" key={stage} aria-pressed={formData.stage === stage} onClick={() => setField('stage', stage)}>{stage}</button>)}</div></div>
+                <div className="brief-choice-group"><span>Current stage</span><div className="brief-choices">{stages.map((stage) => <button type="button" key={stage} aria-pressed={formData.stage === stage} onClick={() => setField('stage', stage)}>{stage}</button>)}</div></div>
                 <div className="brief-choice-group"><span>Preferred start</span><div className="brief-choices">{timelines.map((timeline) => <button type="button" key={timeline} aria-pressed={formData.timeline === timeline} onClick={() => setField('timeline', timeline)}>{timeline}</button>)}</div></div>
-                <label className="brief-line-field"><span>The brief</span><textarea value={formData.message} onChange={(event) => setField('message', event.target.value)} rows={3} placeholder="What should this place make possible?" /></label>
+                <label className="brief-line-field"><span>The brief</span><textarea value={formData.message} onChange={(event) => setField('message', event.target.value)} rows={3} placeholder={digital ? 'What should people be able to do?' : 'What should this place make possible?'} /></label>
             </div>}
             {step === 2 && <div className="brief-step">
                 <span className="brief-step-kicker">One final detail</span>
                 <h2>How should we reach you?</h2>
                 <label className="brief-line-field"><span>Your name</span><input autoFocus required value={formData.name} onChange={(event) => setField('name', event.target.value.replace(/[^a-zA-Z\s.'-]/g, ''))} placeholder="Name" /></label>
                 <label className="brief-line-field"><span>Email</span><input required type="email" value={formData.email} onChange={(event) => setField('email', event.target.value)} placeholder="you@company.com" /></label>
-                <div className="brief-summary"><span>{formData.type}</span><span>{formData.location}</span><span>{formData.stage}</span><span>{formData.timeline}</span></div>
+                <div className="brief-summary">
+                    <span>{formData.type}</span>
+                    {selectedService && <span>{selectedService.title}</span>}
+                    {!digital && <span>{formData.location}</span>}
+                    <span>{formData.stage}</span><span>{formData.timeline}</span>
+                </div>
             </div>}
         </div>
         {status === 'error' && <p className="brief-error">{errorMessage}</p>}

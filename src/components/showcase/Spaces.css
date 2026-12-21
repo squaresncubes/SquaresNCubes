@@ -1,0 +1,8 @@
+.model-studio {
+  height: 100%; position: relative; overflow: hidden; cursor: grab;
+  background: radial-gradient(ellipse at 50% 40%,#635a4c,#302d27 42%,#111210 82%);
+}
+.model-studio:active { cursor: grabbing; }
+.model-studio .demo-switch { position: absolute; left: 50%; transform: translateX(-50%); bottom: 7%; }
+.model-fallback { width: 100%; height: 100%; object-fit: contain; }
+.model-studio:has(> .model-fallback) :is(.demo-label,.demo-switch) { display: none; }

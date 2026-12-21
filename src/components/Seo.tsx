@@ -13,8 +13,8 @@ const pages: Record<string, { title: string; description: string; robots?: strin
     description: 'Explore residential architecture, villa, apartment, office, restaurant, café and commercial interior design projects by Squares N Cubes across India and international contexts.',
   },
   '/services': {
-    title: 'Architecture & Interior Design Services | Squares N Cubes',
-    description: 'End-to-end architectural design, interior design, planning, 3D visualisation and project management for residential, commercial and hospitality projects in India and internationally.',
+    title: 'Digital, Architecture & Interior Design Services | Squares N Cubes',
+    description: 'Explore websites, web apps, mobile applications, AI models, UI/UX design and e-commerce alongside architecture, interiors, spatial strategy and project delivery.',
   },
   '/contact': {
     title: 'Contact Squares N Cubes | Architecture & Interior Design Studio',

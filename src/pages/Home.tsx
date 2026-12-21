@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
+import { Devices } from '../components/WebsiteWork';
+import { websites } from '../lib/websites';
+import './HomeServices.css';
 import house from '../assets/Residential/Modern Luxury House/A.png';
 import villa from '../assets/Residential/Tropical Villa/A.png';
 import cafe from '../assets/Commercial/Cafe/A.png';
@@ -70,6 +73,39 @@ function FeaturedProjects() {
             </div>
         </aside>
     </section>;
+}
+
+function HomeServices() {
+    return (
+        <section className="home-services" aria-labelledby="home-services-title">
+            <div className="home-services-heading">
+                <h2 className="eyebrow" id="home-services-title">Our services</h2>
+                <Link to="/services">All services <ArrowUpRight size={17} /></Link>
+            </div>
+            <div className="home-services-grid">
+                <Link className="home-service home-digital" to="/services#digital">
+                    <div className="home-service-media">
+                        <Devices site={websites[0]} loading="lazy" />
+                    </div>
+                    <div className="home-service-copy">
+                        <h3 className="display-serif">Digital products</h3>
+                        <p>Websites, apps, UI/UX and AI models</p>
+                    </div>
+                    <span className="home-service-arrow"><ArrowUpRight /></span>
+                </Link>
+                <Link className="home-service" to="/services#spatial">
+                    <div className="home-service-media">
+                        <img src="/services/projects/studio-retreat-E.webp" loading="lazy" alt="" />
+                    </div>
+                    <div className="home-service-copy">
+                        <h3 className="display-serif">Physical spaces</h3>
+                        <p>Architecture, interiors and project delivery</p>
+                    </div>
+                    <span className="home-service-arrow"><ArrowUpRight /></span>
+                </Link>
+            </div>
+        </section>
+    );
 }
 
 export function Home() {
@@ -169,6 +205,7 @@ export function Home() {
                     <Link to="/portfolio">All projects <ArrowUpRight size={19} /></Link>
                 </section>
                 <FeaturedProjects />
+                <HomeServices />
             </div>
         </Layout>
     );
