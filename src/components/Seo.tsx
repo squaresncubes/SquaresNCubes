@@ -1,30 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-
-const SITE_URL = 'https://thesquaresncubes.in';
-
-const pages: Record<string, { title: string; description: string; robots?: string }> = {
-  '/': {
-    title: 'Architecture & Interior Design Studio | Squares N Cubes',
-    description: 'Squares N Cubes is an architecture and interior design studio creating residential, commercial and hospitality spaces in India and for international clients.',
-  },
-  '/portfolio': {
-    title: 'Architecture & Interior Design Projects | Squares N Cubes',
-    description: 'Explore residential architecture, villa, apartment, office, restaurant, café and commercial interior design projects by Squares N Cubes across India and international contexts.',
-  },
-  '/services': {
-    title: 'Digital, Architecture & Interior Design Services | Squares N Cubes',
-    description: 'Explore websites, web apps, mobile applications, AI models, UI/UX design and e-commerce alongside architecture, interiors, spatial strategy and project delivery.',
-  },
-  '/contact': {
-    title: 'Contact Squares N Cubes | Architecture & Interior Design Studio',
-    description: 'Start your residential or commercial architecture and interior design project with Squares N Cubes. Contact our studio for a consultation in India or internationally.',
-  },
-  '/hyderabad-interior-design': {
-    title: 'Interior Design in Hyderabad | Squares N Cubes',
-    description: 'Squares N Cubes creates considered residential and commercial interiors in Hyderabad, from space planning and material selection to lighting and project management.',
-  },
-};
+import { metadata } from '../lib/siteSeo';
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
@@ -49,40 +25,26 @@ export function Seo() {
   const location = useLocation();
 
   useEffect(() => {
-    const page = pages[location.pathname] ?? {
-      title: 'Page Not Found | Squares N Cubes',
-      description: 'The requested page could not be found.',
-      robots: 'noindex, nofollow',
-    };
-    const canonical = `${SITE_URL}${location.pathname === '/' ? '/' : location.pathname}`;
-
-    document.title = page.title;
+    const { title, canonical, names, properties, schema } = metadata(location.pathname);
+    document.title = title;
     upsertLink('canonical', canonical);
-    upsertMeta('meta[name="description"]', { name: 'description', content: page.description });
-    upsertMeta('meta[name="robots"]', { name: 'robots', content: page.robots ?? 'index, follow, max-image-preview:large' });
-    upsertMeta('meta[property="og:title"]', { property: 'og:title', content: page.title });
-    upsertMeta('meta[property="og:description"]', { property: 'og:description', content: page.description });
-    upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonical });
-    upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' });
-    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: page.title });
-    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: page.description });
+    for (const [name, content] of Object.entries(names)) {
+      upsertMeta(`meta[name="${name}"]`, { name, content });
+    }
+    for (const property of ['og:image:width', 'og:image:height', 'og:image:type']) {
+      if (!(property in properties)) document.head.querySelector(`meta[property="${property}"]`)?.remove();
+    }
+    for (const [property, content] of Object.entries(properties)) {
+      upsertMeta(`meta[property="${property}"]`, { property, content });
+    }
 
-    const oldBreadcrumbs = document.head.querySelector('script[data-route-schema]');
-    oldBreadcrumbs?.remove();
-    if (location.pathname !== '/' && pages[location.pathname]) {
-      const label = location.pathname.slice(1).replace(/^./, (character) => character.toUpperCase());
-      const schema = document.createElement('script');
-      schema.type = 'application/ld+json';
-      schema.dataset.routeSchema = 'true';
-      schema.text = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: label, item: canonical },
-        ],
-      });
-      document.head.appendChild(schema);
+    document.head.querySelector('script[data-route-schema]')?.remove();
+    if (schema) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.dataset.routeSchema = 'true';
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
     }
   }, [location.pathname]);
 

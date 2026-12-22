@@ -191,8 +191,7 @@ export function mobile(invalidate: () => void):Shot {
                     label(c,progress+'%',16,97,49);
                     chart(c,131,54,99,52,blue,1);
                 } else {
-                    label(c,progress<80?'Plans approved':progress<100?'Lighting approved':'Handover complete',18,76,21);
-                    label(c,'STUDIO VILLA   /   04',18,108,11,blue);
+                    label(c,progress<80?'Plans approved':progress<100?'Lighting approved':'Handover complete',18,87,21);
                 }
             }));
             previous=frame;

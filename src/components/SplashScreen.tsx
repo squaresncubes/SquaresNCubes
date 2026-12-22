@@ -30,14 +30,14 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
                 >
                     <BrandLogo className="splash-brand-logo" />
                 </motion.div>
-                <motion.h1
+                <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 1.2, ease: "easeOut" }}
                     className="text-3xl md:text-5xl font-semibold text-white tracking-[-0.05em]"
                 >
                     Squares <span className="text-[#c8aa7c]">N</span> Cubes
-                </motion.h1>
+                </motion.div>
                 <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}

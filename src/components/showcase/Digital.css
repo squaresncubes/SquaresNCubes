@@ -65,7 +65,6 @@
 .interface-demo i { width: 24px; height: 24px; border-radius: 50%; }
 .shop-demo { grid-template-columns: 1fr 1fr; background: radial-gradient(circle at 25% 52%,#ae8864,#2c211c 38%,#120f0e 75%); }
 .shop-spec { justify-self: start; padding-left: 6vw; animation: show-rise .8s .6s both; }
-.shop-spec > span { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; }
 .shop-spec h2 { font-size: min(6.1vw,10cqh); margin: .3em 0 .6em; line-height: 1; }
 .shop-spec > div { display: flex; gap: 15px; margin: 18px 0 32px; }
 .shop-spec div button { width: 37px; height: 37px; border-radius: 50%; outline-offset: 4px; }

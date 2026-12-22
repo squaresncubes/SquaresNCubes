@@ -6,6 +6,13 @@
   border:1px solid #ffffff5e; border-radius:50%; background:#15151595; cursor:pointer;
 }
 .study-fit:hover { background:#191715; }
+.study-vr {
+  position:absolute; right:3.2%; top:calc(var(--inset) + 58px);
+  display:flex; align-items:center; gap:8px; border-radius:30px; padding:0 16px;
+  min-height:44px; color:#ffe4ba; background:#151412ca; border:1px solid #dec29977; font-size:14px;
+}
+.study-vr:hover { background:#191715; }
+@media(min-width:900px) { .study-vr { top:var(--inset); right:calc(3.2% + 58px); min-height:46px; } }
 .study[data-fit=true] .study-images { inset:calc(var(--inset) + 55px) 3% 35%; }
 .study[data-fit=true] .study-images::after { display:none; }
 .study[data-fit=true] .study-images img { object-fit:contain; }

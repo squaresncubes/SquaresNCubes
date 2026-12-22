@@ -61,7 +61,7 @@ export function Navbar() {
                         {navItems.map((item) => (
                             <Link key={item.path} to={item.path} className="group relative py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f1eee7]/60 transition-colors hover:text-[#f1eee7]">
                                 {item.name}
-                                <span className={`absolute inset-x-0 bottom-1 h-px origin-left bg-[#c8aa7c] transition-transform duration-300 ${location.pathname === item.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
+                                <span className={`absolute inset-x-0 bottom-1 h-px origin-left bg-[#c8aa7c] transition-transform duration-300 ${location.pathname === item.path || location.pathname.startsWith(item.path + '/') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
                             </Link>
                         ))}
                         <Link to="/contact" className="flex items-center gap-2 rounded-full border hairline px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-[#c8aa7c] hover:bg-[#c8aa7c] hover:text-black">
@@ -82,7 +82,7 @@ export function Navbar() {
                         <nav className="relative flex flex-1 flex-col justify-center gap-3">
                             {[...navItems, { name: 'Contact', path: '/contact' }].map((item, index) => (
                                 <motion.div key={item.path} initial={{ opacity: 0, x: -25 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 * index }}>
-                                    <Link to={item.path} className="display-serif flex items-center justify-between border-b hairline py-4 text-5xl">
+                                    <Link to={item.path} className="display-title flex items-center justify-between border-b hairline py-4 text-5xl">
                                         {item.name}<ArrowUpRight size={20} className="text-[#c8aa7c]" />
                                     </Link>
                                 </motion.div>

@@ -1,8 +1,8 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, LayoutGrid, List, Mail, X } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
-import { services, type Service } from '../lib/services';
+import { services, specialties, type Service } from '../lib/services';
 import { websites } from '../lib/websites';
 import { Devices, WebsiteBadge } from '../components/WebsiteWork';
 import { useReducedMotion } from 'framer-motion';
@@ -15,7 +15,7 @@ const categories = ['All services', 'Digital', 'Spatial'] as const;
 type Category = typeof categories[number];
 
 function inCategory(category: Category) {
-    return services.filter(service => category === 'All services' || service.category === category);
+    return services.filter(service => !specialties.includes(service) && (category === 'All services' || service.category === category));
 }
 
 export function ServiceDetails({ service, close, exit }: { service: Service; close: () => void; exit: () => void }) {
@@ -36,11 +36,11 @@ export function ServiceDetails({ service, close, exit }: { service: Service; clo
             onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
             <div className="service-drawer-grid" />
             <div className="service-drawer-head">
-                <span>{service.category} / Our services</span>
-                <button onClick={close} aria-label="Close service details"><X size={19} /></button>
+                {service.category === 'Spatial' && <span>Spatial / Our services</span>}
+                <button className="ml-auto" onClick={close} aria-label="Close service details"><X size={19} /></button>
             </div>
             <div className="service-drawer-body" tabIndex={0}>
-                <h2 className="display-serif" id="service-drawer-title">{service.title}</h2>
+                <h2 className="display-title" id="service-drawer-title">{service.title}</h2>
                 <p className="service-drawer-promise">{service.summary}</p>
                 <section className="service-drawer-section">
                     <h3>What’s included</h3>
@@ -68,7 +68,8 @@ function WhatsAppMark() {
     return <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a12.7 12.7 0 0 0-11 19.1L3.4 28.6l6.7-1.6A12.8 12.8 0 1 0 16 3Zm0 2.3a10.4 10.4 0 1 1-5.2 19.4l-.4-.2-3.9.9.9-3.8-.3-.4A10.4 10.4 0 0 1 16 5.3Zm-5.6 5.1c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4 6.3 5.5 3.1 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.7-.2-1 .3l-1.2 1.5c-.2.3-.5.3-.9.1a8.7 8.7 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.3c-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3.1-.5 0-.7l-1.2-2.8c-.3-.7-.6-.7-.9-.7h-.8Z" /></svg>;
 }
 
-export function ServicesHero() {
+export function ServicesHero({ original = false, background = false }: { original?: boolean; background?: boolean }) {
+    const Heading = background ? 'h2' : 'h1';
     return (
         <section className="services-hero">
             <div className="services-art" aria-hidden="true">
@@ -83,8 +84,10 @@ export function ServicesHero() {
             </div>
             <div className="services-intro">
                 <p className="eyebrow">Our services</p>
-                <h1 className="display-serif">Digital products.<br /><em>Physical spaces.</em></h1>
-                <p className="services-copy">From websites and AI models to architecture and interiors, we design for how people live and work.</p>
+                <Heading className="services-title display-title">{original ? <>Digital products.<br /><em>Physical spaces.</em></> : <>Architecture<br /><em>&amp; interiors.</em></>}</Heading>
+                <p className="services-copy">{original
+                    ? 'From websites and AI models to architecture and interiors, we design for how people live and work.'
+                    : 'We design homes, workplaces and hospitality spaces, from the first floor plan to the final handover.'}</p>
             </div>
         </section>
     );
@@ -94,7 +97,8 @@ const Cinema = lazy(() => import('../components/cinema/Cinema'));
 
 export function Services() {
     const [params] = useSearchParams();
-    return params.get('version') === 'a'
+    const {serviceId} = useParams();
+    return !serviceId && params.get('version') === 'a'
         ? <InteractiveServices />
         : <Suspense fallback={<div className="grid h-screen place-items-center" role="status">Preparing the studio…</div>}><Cinema /></Suspense>;
 }
@@ -130,7 +134,7 @@ function InteractiveServices() {
     return (
         <Layout>
             <div className="services-page">
-                <ServicesHero />
+                <ServicesHero original />
 
                 <section aria-label="Service catalogue">
                     <div className="services-toolbar">
@@ -157,7 +161,7 @@ function InteractiveServices() {
                                     </> : <span className="service-visual">
                                         <img src={service.id === 'websites' ? websites[0].desktop : `/services/${service.id}.webp`} alt="" loading={index < 3 ? 'eager' : 'lazy'} />
                                     </span>}
-                                    <span className="service-name display-serif">{service.title}
+                                    <span className="service-name display-title">{service.title}
                                         {service.id === 'websites' && view === 'list' && <WebsiteBadge />}
                                     </span>
                                     {view === 'list' && <span className="service-summary">{service.summary}</span>}
@@ -169,7 +173,7 @@ function InteractiveServices() {
                 </section>
 
                 <div className="services-contact">
-                    <h2 className="display-serif">Have a project in mind?</h2>
+                    <h2 className="display-title">Have a project in mind?</h2>
                     <a href="https://wa.me/919347954461" target="_blank" rel="noreferrer"><WhatsAppMark /> WhatsApp</a>
                     <a href="mailto:hello@thesquaresncubes.in"><Mail size={18} /> Email us</a>
                     <Link to="/contact">Start a project <ArrowUpRight size={17} /></Link>

@@ -9,7 +9,6 @@
   overflow: hidden;
 }
 .folio-project { grid-area: 1/1; padding-left: 5vw; position: relative; }
-.folio-project p { color: var(--gold); font-size: clamp(10px,1vw,14px); text-transform: uppercase; letter-spacing: .18em; }
 .folio-project h2 { font-size: min(5.95vw,13cqh); line-height: 1; margin: 3cqh 0; animation: show-rise .65s both; }
 .folio-project a {
   display: inline-flex; align-items: center; gap: 12px; color: #e3ddd3; font-size: clamp(14px,1.2vw,18px);
@@ -111,7 +110,7 @@
   background: linear-gradient(transparent,#15100cdf 74%),url('/services/villa.webp') center/cover;
   border-radius: 1.8em; color: white; animation: app-in .85s 1.15s both;
 }
-.app-hero span,.app-tip { font-size: 1em; }
+.app-tip { font-size: 1em; }
 .app-hero h2 { font: 400 2.8em Georgia,serif; letter-spacing: -.055em; margin-bottom: .6em; }
 .app-hero div { justify-content: space-between; font-size: 1.16em; }
 .app-hero i { display: block; height: .48em; background: #fff4; margin-top: .8em; }

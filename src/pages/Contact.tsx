@@ -11,7 +11,7 @@ export function Contact() {
                 <div className="contact-intake-grid">
                     <motion.div initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .85, ease: [0.16,1,0.3,1] }} className="contact-intro">
                         <p className="eyebrow">Start a project</p>
-                        <h1 className="display-serif">Give the idea<br /><em>a direction.</em></h1>
+                        <h1 className="display-title">Give the idea<br /><em>a direction.</em></h1>
                         <p className="contact-intro-copy">Tell us what is known. Leave the rest open.</p>
                         <div className="contact-coordinate"><span>12.9716° N</span><i /><span>77.5946° E</span></div>
                         <div className="contact-direct">

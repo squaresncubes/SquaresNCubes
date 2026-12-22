@@ -21,7 +21,6 @@ export function Website() {
                 <Devices site={site} />
             </div>
             <div className="folio-project" aria-live="polite">
-                <p>Selected work &nbsp; / &nbsp; 0{active + 1}</p>
                 <h2 key={site.url} className="display-serif">{site.name}</h2>
                 <a href={site.url} target="_blank" rel="noopener noreferrer">{site.domain} <ArrowUpRight size={18} /></a>
             </div>
@@ -80,7 +79,6 @@ export function Phone() {
                         <div className="phone-status">9:41 <b /><Signal /><Wifi /><BatteryFull /></div>
                         <div className="app-name"><BrandLogo tone="black" />Squares N Cubes <small>SC</small></div>
                         <div className="app-hero">
-                            <span>Residential &nbsp; / &nbsp; Project 04</span>
                             <h2>Tropical Villa</h2>
                             <div>Project progress <strong key={progress}>{progress}%</strong></div>
                             <i><b style={{width:progress+'%'}} /></i>
@@ -119,7 +117,6 @@ export function Phone() {
                     <div>{done.map((d,i)=><i key={i} className={d?'done':''}/>)}</div>
                 </div>
             </div>
-            <span className="demo-label">Project manager &nbsp; / &nbsp; Sample data</span>
         </section>
     );
 }

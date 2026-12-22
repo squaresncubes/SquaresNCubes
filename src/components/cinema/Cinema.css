@@ -4,44 +4,113 @@
   margin: auto;
   padding: 0 40px 110px;
 }
-.reel-links,.reel-links a { display: flex; align-items: center; }
-.reel-links { gap: clamp(24px,3vw,48px); border-top: 1px solid #ede0ca40; }
-.reel-links a { gap: 8px; font-size: 15px; padding: 22px 0; transition: color .25s; }
-.reel-links sup,.reel-links a:hover { color: #ebc88e; }
-.reel-links sup { font-size: 10px; }
-.reel-chapter { scroll-margin-top: 89px; }
-.reel-chapter + .reel-chapter { margin-top: 68px; border-top: 1px solid #f4e8d526; }
-.reel-chapter .eyebrow { margin: 27px 0; }
-.reel-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
-.reel-chapter[data-category="Spatial"] .reel-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.reel-tile {
-  display: block; position: relative; cursor: pointer; color: #fff9ef;
-  background: #101113; isolation: isolate; overflow: clip; border-radius: 5px;
+.reel-chapter { scroll-margin-top: 86px; }
+.reels .reel-chapter:focus { outline: none; }
+.reel-heading {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  margin-top: clamp(36px,6vw,90px); padding: clamp(20px,2.5vw,38px) 0;
+  border-top: 1px solid #ede0ca40;
 }
-.reel-tile::after { content: ""; position: absolute; inset: 0; border: 1px solid #ffffff21; border-radius: inherit; transition: border-color .4s; }
-.reel-tile canvas,.reel-tile .reel-project {
-  width: 100%; height: auto; aspect-ratio: 1.32; display: block;
+.reel-heading h2 { font-size: clamp(29px,4.8vw,76px); line-height: 1; letter-spacing: -.045em; }
+.reel-heading a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 14px; color: var(--gold);
+}
+.reel-heading a:hover { color: white; }
+.reel-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(7px,1.28vw,20px); }
+.reel-tile {
+  --edge: clamp(10px,1.7vw,26px);
+  --blur: clamp(1.5px,.26vw,4px);
+  display: block; position: relative; cursor: pointer; color: #fff9ef;
+  background: #151412; isolation: isolate; overflow: clip; border-radius: 5px;
+  width: 100%; min-width: 0; aspect-ratio: 1.88; text-align: left;
+}
+.reel-tile::after {
+  content: ""; position: absolute; inset: 0; border: 1px solid #ffffff26; border-radius: inherit;
+  transition: border-color .4s; pointer-events: none;
+}
+.reel-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(#0d0a0866, #0d0a0822 34%, #0d0a08dd);
+}
+.reel-tile canvas,.reel-project {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
   transition: transform .85s cubic-bezier(.18,.74,.2,1);
 }
-.reel-tile .reel-project { aspect-ratio: 1.8; object-fit:cover; }
-.reel-chapter[data-category="Spatial"] .reel-number { background:#09090a88; padding:4px 8px; border-radius:16px; }
-.reel-chapter[data-category="Spatial"] .reel-caption { background:linear-gradient(transparent,#0b0b0a 52%); }
+.reel-project { filter: blur(var(--blur)); transform: scale(1.08); }
+.reel-tile:is(:hover,:focus-visible) .reel-project { transform: scale(1.15); }
 .reel-number {
-  position: absolute; top: 20px; left: 22px; font-size: 11px; color: #e9dcc7; letter-spacing: .18em;
+  position: absolute; top: var(--edge); left: var(--edge); font-size: 12px;
+  color: #fff1d7; letter-spacing: .14em; text-shadow: 0 1px 3px #000, 0 1px 9px #0009;
 }
 .reel-caption {
-  position: relative; display: flex; justify-content: space-between; align-items: center; text-align: left;
-  gap: 10px; padding: 10% 5.5% 5.5%; margin-top: -11%; background: linear-gradient(transparent,#0b0c0fea 45%);
+  position: absolute; bottom: var(--edge); left: var(--edge); right: calc(var(--edge) + 49px);
+  font-size: clamp(21px,2.42vw,38px); line-height: 1.08; letter-spacing: -.038em;
+  text-shadow: 0 1px 12px #0d0a0870;
 }
-.reel-caption .display-serif { font-size: clamp(25px,2.42vw,39px); line-height: 1.1; letter-spacing: -.042em; }
+.reel-short { display: none; }
 .reel-play {
-  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid #ffeaca66; color: #f6d9a9; transition: .4s;
+  position: absolute; bottom: var(--edge); right: var(--edge);
+  display: grid; place-items: center; width: clamp(32px,3vw,46px); aspect-ratio: 1;
+  border: 1px solid #ffeaca77; border-radius: 50%; color: #ffe4b7; transition: .35s;
 }
-.reel-play svg { margin-left: 2px; }
-.reel-tile:is(:hover,:focus-visible) .reel-play { background: #e7c590; color: #171410; }
-.reel-tile:is(:hover,:focus-visible) :is(canvas,.reel-project) { transform: scale(1.068); }
-.reel-tile:is(:hover,:focus-visible)::after { border-color: #f3d29c88; }
+.reel-vr { color: #f8dba6; background: radial-gradient(ellipse,#735536,#161311 75%); }
+.reel-vr::after { border-color: #e7c5908a; }
+.reel-vr .reel-play,.reel-tile:is(:hover,:focus-visible) .reel-play { background: #e7c590; color: #171410; }
+.reel-more { display: flex; align-items: center; gap: 12px; margin: 22px 0 0 auto; width: fit-content; min-height: 48px; font-size: clamp(16px,1.45vw,22px); color: #eed7b4; }
+.reel-more svg { transition: transform .3s; }
+.reel-more:hover svg { transform: translateY(4px); }
+.reel-more:hover { color: white; }
+.reel-tile:is(:hover,:focus-visible)::after { border-color: #f3d29cbb; }
+
+#digital .reel-tile { aspect-ratio: 1.46; animation: reveal-service .48s cubic-bezier(.2,.75,.25,1) both; }
+#digital .reel-tile::before { background: linear-gradient(transparent 48%,#0b0b0aef); }
+#digital .reel-tile :is(canvas,.reel-project) { height: 90%; }
+#digital canvas[data-ready] + .reel-project { display: none; }
+#digital .reel-tile:is(:hover,:focus-visible) canvas { transform: scale(1.06); }
+#digital .reel-tile:nth-child(n+4) { animation-delay: .07s; }
+@keyframes reveal-service {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@media(max-width: 1023px){
+  .reel-tile { aspect-ratio: 1.45; }
+  #digital .reel-tile { aspect-ratio: 1.16; }
+}
+@media(max-width: 767px){
+  .reels { padding: 0 16px 54px; }
+  .reels .services-art { width: calc(100% + 32px); margin-inline: -16px; }
+  .reel-chapter { scroll-margin-top: 74px; }
+  .reel-tile { aspect-ratio: .89; --edge: clamp(7px,2.2vw,15px); border-radius: 4px; }
+  .reel-caption {
+    right: var(--edge); font-size: clamp(13px,4.15vw,27px); line-height: 1.06;
+    letter-spacing: -.035em; text-wrap: balance;
+  }
+  .reel-number { font-size: clamp(10px,2.2vw,12px); letter-spacing: .08em; }
+  .reel-play { top: var(--edge); bottom: auto; width: 18px; border: 0; }
+  .reel-play svg { width: 16px; height: 16px; }
+  .reel-vr .reel-play { width: 23px; }
+  .reel-vr .reel-play svg { width: 15px; }
+  .reel-more { margin-top: 12px; }
+  .reel-full,.website-badge ~ .reel-play { display: none; }
+  .reel-short { display: inline; }
+  .reels .reel-tile .website-badge {
+    top: 6px; right: 6px; gap: 3px; font-size: 10px; padding: 3px 5px;
+  }
+  .reel-tile .website-badge svg { width: 12px; height: 12px; }
+  #digital .reel-tile { aspect-ratio: .76; }
+  #digital .reel-tile :is(canvas,.reel-project) { height: 81%; }
+  #digital .reel-tile::before { background: linear-gradient(transparent 40%,#0b0b0af7); }
+}
+@media(max-width: 540px){
+  .reels .services-hero { padding-top: 85px; }
+  .reels .services-intro .services-title { margin: 11px 0; font-size: 11vw; }
+  .reels .services-art { margin-top: 0; height: 46vw; }
+  .reels .services-render { top: 49%; }
+  .reel-heading { gap: 8px; }
+  .reel-heading h2 { font-size: 7.3vw; }
+  .reel-heading a { font-size: 12px; gap: 4px; }
+}
 html:has(.reel-film[open]) { overflow: hidden; }
 .reel-film {
   --gold: #e8c897;
@@ -65,8 +134,8 @@ html:has(.reel-film[open]) { overflow: hidden; }
 @keyframes reel-reveal { from { opacity: 0; } }
 .reel-top, .reel-top div, .reel-bottom, .reel-ui button, .reel-ui a { display: flex; align-items: center; gap: 10px; }
 .reel-top,.reel-bottom { justify-content: space-between; }
-.reel-top h2 { position: absolute; left: 50%; transform: translateX(-50%); font-size: clamp(25px,2.2vw,38px); white-space: nowrap; }
-.reel-film:has(.rail) .reel-top h2 { text-shadow:0 1px 8px #32160c63; }
+.reel-top h1 { position: absolute; left: 50%; transform: translateX(-50%); font-size: clamp(25px,2.2vw,38px); white-space: nowrap; }
+.reel-film:has(.rail) .reel-top h1 { text-shadow:0 1px 8px #32160c63; }
 .reel-film:has(.rail) .reel-top > button { background:#17131a82; }
 .reel-film:has(.rail) .reel-bottom { align-items:center; }
 .reel-ui button,.reel-ui a {
@@ -86,30 +155,18 @@ html:has(.reel-film[open]) { overflow: hidden; }
 .reel-ui a { background: #efd6ae; color: #1a1612; }
 .reel-ui a:hover { background: #fff; }
 .reel-film :focus-visible,.reels :focus-visible { outline: 2px solid #ffce89; outline-offset: 2px; }
-@media(max-width: 1023px){
-  .reel-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .reel-tile .reel-project { aspect-ratio: 1.32; }
-}
+
 @media(max-width: 767px){
-  .reels { padding: 0 20px 70px; }
   .reel-top div { gap: 4px; }
   .reel-ui { padding: var(--inset) 12px max(var(--inset),env(safe-area-inset-bottom)); }
   .reel-top button { min-width: 40px; min-height: 42px; padding: 0; }
   .reel-top button span { display: none; }
-  .reel-top h2 { font-size: clamp(19px,5.4vw,27px); left: 44%; }
+  .reel-top h1 { font-size: clamp(17px,5.4vw,27px); left: 44%; }
   .reel-ui .reel-details,.reel-ui a { font-size: 14px; padding: 0 15px; min-height: 50px; gap: 7px; }
-  .reel-links a { font-size: 14px; padding: 18px 0; gap: 5px; }
-  .reel-links { gap: 20px; }
 }
-@media(max-width: 630px){
-  .reel-grid,.reel-chapter[data-category="Spatial"] .reel-grid { grid-template-columns: minmax(0,1fr); }
-  .reel-caption .display-serif { font-size: 7.3vw; }
-  .reel-number { left: 17px; top: 16px; }
-}
+
 @media(max-width: 370px){
   .reel-ui .reel-details,.reel-ui a { font-size: 13px; padding: 0 10px; gap: 5px; }
-  .reel-links { gap: 13px; }
-  .reel-links a { font-size: 13px; }
 }
 @media(max-height: 540px){
   .reel-film { --inset: 8px; }
@@ -121,5 +178,6 @@ html:has(.reel-film[open]) { overflow: hidden; }
 }
 @media(prefers-reduced-motion: reduce){
   .reels *, .reel-film * { animation: none !important; transition: none !important; }
-  .reel-tile:is(:hover,:focus-visible) :is(canvas,.reel-project) { transform: none; }
+  #digital .reel-tile:is(:hover,:focus-visible) canvas { transform: none; }
+  .reel-tile:is(:hover,:focus-visible) .reel-project { transform: scale(1.08); }
 }

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: Arial, sans-serif;
   --font-sans: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
   --color-brand-black: #0b0b0a;
   --color-brand-white: #f1eee7;
@@ -40,6 +41,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::-webkit-scrollbar-track { background: #0b0b0a; }
 ::-webkit-scrollbar-thumb { background: #4f473d; border-radius: 999px; }
 
+.display-title,
+.architecture-title h1,
+.main-project-copy h1,
+.preview-caption h2,
+.viewer-info h2,
+.brief-step h2,
+.brief-success h2,
+.service-document h1,
+.service-document h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.065em;
+}
+.display-title em { font-style: normal; }
+
+/* Product demos keep their own editorial type. */
 .display-serif {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
@@ -217,7 +234,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-blueprint { position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(#9ca69818 1px, transparent 1px), linear-gradient(90deg, #9ca69818 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(circle at 25% 45%, #000, transparent 67%); }
 .contact-intake-grid { position: relative; max-width: 1500px; min-height: calc(100svh - 168px); margin: auto; display: grid; grid-template-columns: minmax(330px, .82fr) minmax(520px, 1.18fr); gap: clamp(45px, 7vw, 120px); align-items: stretch; }
 .contact-intro { display: flex; flex-direction: column; padding: 36px 0 12px; }
-.contact-intro h1 { margin-top: 34px; max-width: 760px; font-size: clamp(62px, 7.6vw, 118px); font-weight: 400; line-height: .86; letter-spacing: -.065em; }
+.contact-intro h1 { margin-top: 34px; max-width: 760px; font-size: clamp(60px, 6.4vw, 100px); line-height: .93; }
 .contact-intro h1 em { color: #c8aa7c; font-weight: 400; }
 .contact-intro-copy { margin-top: 33px; color: #9ba398; font-size: 15px; }
 .contact-coordinate { display: flex; align-items: center; gap: 12px; margin-top: 28px; color: #687066; font-size: 8px; letter-spacing: .15em; }
@@ -257,6 +274,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brief-success { height: 100%; min-height: 500px; display: flex; flex-direction: column; justify-content: center; }
 .brief-success > span { color: #856d49; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
 .brief-success p { max-width: 430px; margin-top: 24px; color: #666d64; font-size: 14px; line-height: 1.7; }
+@media(min-width:768px) and (max-width:1023px) {
+  .contact-intake-grid { grid-template-columns: 40fr 60fr; gap: 3vw; }
+  .contact-intro h1 { font-size: 6.35vw; }
+  .contact-brief-shell { padding: 28px 24px; }
+}
 @media(max-width: 767px) {
   .work-index.work-explorer { padding: 95px 5% 28px; }
   .work-explorer .work-heading-line { flex-direction: row; }
@@ -272,7 +294,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .contact-intake { padding: 104px 5% 35px; }
   .contact-intake-grid { min-height: 0; grid-template-columns: 1fr; gap: 40px; }
   .contact-intro { min-height: 590px; padding-top: 25px; }
-  .contact-intro h1 { font-size: 64px; }
+  .contact-intro h1 { font-size: min(16vw, 64px); }
   .contact-brief-shell { min-height: 650px; padding: 28px 22px; }
   .brief-choices { grid-template-columns: 1fr; }
 }
@@ -320,8 +342,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .residence-canvas { background: #141b17; inset: 0; }
 .stage-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 28%, #07100a52 100%), linear-gradient(180deg, #07100aaa, transparent 24%, transparent 72%, #07100ab8); }
 .architecture-title { position: absolute; left: 4%; top: 17%; pointer-events: none; color: #f1eee7; }
-.scene-index { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; font-weight: 500; }
-.architecture-title h1 { font-family: Arial, sans-serif; font-size: clamp(60px, 6.4vw, 100px); font-weight: 400; line-height: .93; letter-spacing: -.065em; margin: 18px 0; }
+.scene-index { font-family: var(--font-display); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; font-weight: 500; }
+.architecture-title h1 { font-size: clamp(60px, 6.4vw, 100px); line-height: .93; margin: 18px 0; }
 .architecture-title h1 span { color: #f1eee795; }
 .architecture-chapter { position: absolute; top: 21%; left: 5%; color: #f1eee7; pointer-events: none; }
 .architecture-chapter h2 { font-size: clamp(35px, 4vw, 62px); letter-spacing: -.055em; font-weight: 400; line-height: .99; margin-top: 20px; }

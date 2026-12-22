@@ -13,7 +13,7 @@ function RailTimes({ index, change, locked }: { index:number; change:(i:number)=
     const last = departures.length - 1;
     return (
         <div className="rail-journey">
-            <div className="rail-brand"><span/> HINODE <i/> RAIL DEMO</div>
+            <div className="rail-brand"><span/> HINODE</div>
             <h3>Kyoto</h3>
             <p>From Tokyo &nbsp; · &nbsp; 2 h 11 min</p>
             <div className="rail-sky" style={{ '--sun': index / last } as CSSProperties}>
@@ -60,7 +60,7 @@ export function RailPrototype() {
                     <div className="rail-paper" key={issued ? 'ticket' : 'order'}>
                         <div className="rail-tag">
                             <span><TrainFront size={17}/> HINODE</span>
-                            <span>{issued ? 'SAMPLE PASS' : 'INTERACTIVE DEMO'}</span>
+                            {issued && <span>SAMPLE PASS</span>}
                         </div>
                         <div className="rail-route" aria-live="polite">
                             <div><small>Tokyo</small><strong>{departures[index]}</strong></div>

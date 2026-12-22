@@ -1,10 +1,11 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig, useAnimationControls } from 'framer-motion';
 import { SplashScreen } from './components/SplashScreen';
 import { BrandLogo } from './components/BrandLogo';
 import { Seo } from './components/Seo';
+import { services } from './lib/services';
 import { Home } from './pages/Home';
 import { Portfolio } from './pages/Portfolio';
 import { Services } from './pages/Services';
@@ -12,6 +13,9 @@ import { Contact } from './pages/Contact';
 import { HyderabadInteriorDesign } from './pages/HyderabadInteriorDesign';
 
 import { useRef, useEffect } from 'react';
+
+const VRExperience = lazy(() => import('./pages/VRExperience'));
+const cataloguePaths = new Set(['/services', ...services.map(service => '/services/' + service.id)]);
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -22,7 +26,10 @@ function AnimatedRoutes() {
   useEffect(() => {
     let active = true;
 
-    if (location.pathname === displayedPath.current) {
+    // The service gallery has its own transition. Keep the grid mounted behind it.
+    if (location.pathname === displayedPath.current ||
+        (cataloguePaths.has(location.pathname) && cataloguePaths.has(displayedPath.current))) {
+      displayedPath.current = location.pathname;
       setDisplayLocation(location);
       return () => { active = false; };
     }
@@ -48,7 +55,8 @@ function AnimatedRoutes() {
       <Routes location={displayLocation}>
         <Route path="/" element={<Home />} />
         <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/services/:serviceId?" element={<Services />} />
+        <Route path="/services/vr-experience" element={<Suspense fallback={<div className="min-h-screen" />}><VRExperience /></Suspense>} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/hyderabad-interior-design" element={<HyderabadInteriorDesign />} />
         <Route path="*" element={<Home />} />

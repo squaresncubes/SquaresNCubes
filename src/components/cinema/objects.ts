@@ -24,7 +24,7 @@ function storefront(c: Paint, t: number, compact: boolean) {
         rect(c, -3, -14 + Math.abs(j) * 4, 6, 28 - Math.abs(j) * 8, 2, sand);
         c.restore();
     }
-    label(c, 'FORM   /   AUDIO', 47, 12, 15, sand);
+    label(c, 'FORM AUDIO', 47, 12, 15, sand);
     c.textAlign = 'right';
     label(c, checkout < .5 ? 'BAG   (0)' : 'BAG   (1)', 410, 12, 15, ivory);
     c.textAlign = 'left';
@@ -52,7 +52,7 @@ function storefront(c: Paint, t: number, compact: boolean) {
     label(c, 'Your bag', 0, compact ? 86 : 114, compact ? 54 : 69, ivory, 'Georgia');
     rect(c, 0, swatchY - 85, 410, 1, 0, '#fff8e84d');
     label(c, 'Arc One', 0, swatchY - 41, 28, ivory);
-    label(c, 'Midnight blue    /    Qty 1', 0, swatchY - 10, 18, '#c9cbd1');
+    label(c, 'Midnight blue, Qty 1', 0, swatchY - 10, 18, '#c9cbd1');
     c.textAlign = 'right';
     label(c, '₹18,900', 410, swatchY - 37, 22, ivory);
     rect(c, 0, swatchY + 10, 410, 1, 0, '#fff8e84d');
@@ -79,7 +79,7 @@ function storefront(c: Paint, t: number, compact: boolean) {
     c.setLineDash([tick * 44, 55]);
     c.beginPath(); c.moveTo(18, 33); c.lineTo(29, 44); c.lineTo(48, 23); c.stroke();
     label(c, 'Order confirmed', -2, 148, 55, ivory, 'Georgia');
-    label(c, 'Arc One    /    Midnight blue', 0, 196, 21, '#ced6e4');
+    label(c, 'Arc One in Midnight blue', 0, 196, 21, '#ced6e4');
     rect(c, 0, 225, 410, 1, 0, '#ffffff47');
     label(c, 'Paid', 0, 270, 21, ivory);
     c.textAlign = 'right';

@@ -34,6 +34,7 @@ const grids: Record<string, Point> = {
     'mobile-apps': [2, 1], 'web-apps': [7, 5], 'ai-models': [14, 10],
     'ui-ux': [1, 7], ecommerce: [9, 1], architecture: [1, 5],
     interiors: [4, 1], 'spatial-strategy': [6, 6], 'project-delivery': [1, 12],
+    'floor-plans': [6, 4], visualisation: [1, 7], lighting: [6, 1], furniture: [1, 5],
 };
 
 function panels(id: string, w: number, h: number) {

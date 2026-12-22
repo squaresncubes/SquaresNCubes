@@ -31,7 +31,6 @@ export function Dashboard() {
                 <div className="dash-bars">{Array.from({length:36},(_,i)=><i key={i} style={{height:(20+Math.abs(Math.cos(i*13.1+period))*75)+'%', animationDelay:i*.017+'s'}}/>)}</div>
             </div>
         </div>
-        <span className="demo-label">Interactive analytics &nbsp; / &nbsp; Sample data</span>
     </section>;
 }
 
@@ -96,7 +95,6 @@ export function Intelligence() {
         <h2 className="display-serif">Model explorer</h2>
         <div className="demo-switch">{['Sphere','Wave','Helix'].map((label,i)=>
             <button key={label} aria-pressed={shape===i} onClick={()=>{mode.current=i;setShape(i);}}>{label}</button>)}</div>
-        <span className="demo-label">Particle visualisation &nbsp; / &nbsp; Concept demo</span>
     </section>;
 }
 
@@ -106,8 +104,8 @@ export function Design() {
     const [flat,stack]=useState(false);
     return <section className="digital-stage interface-demo" style={{'--tone':palettes[tone][1]} as CSSProperties}>
         <div className="interface-stack" data-flat={flat}>
-            <div><strong>Aa</strong>Georgia &nbsp; / &nbsp; Regular</div>
-            <div key={tone}><span>01 — Colour</span><b>{palettes[tone][0]}</b>{palettes[tone][1]}</div>
+            <div><strong>Aa</strong>Georgia Regular</div>
+            <div key={tone}><b>{palettes[tone][0]}</b>{palettes[tone][1]}</div>
             <div><img src="/services/living.webp" alt="Living room" /><b>Quiet Living</b>
                 <button onClick={()=>stack(!flat)}>{flat?'Separate layers':'Stack layers'} <Layers /></button>
             </div>
@@ -126,12 +124,11 @@ export function Shop() {
     return <section className="digital-stage shop-demo" style={{'--tone':finishes[finish][1]} as CSSProperties}>
         <div className="lamp-product"><i /><div key={finish}>{Array.from({length:16},(_,i)=><b key={i} style={{transform:`translateY(${i*3}%) scaleX(${.25+.75*Math.sin(i*.104)})`,animationDelay:i*.038+'s'}}/>)}</div></div>
         <div className="shop-spec">
-            <span>Lighting &nbsp; / &nbsp; 01</span><h2 className="display-serif">Halo Pendant</h2>
+            <h2 className="display-serif">Halo Pendant</h2>
             <p>Finish &nbsp; — &nbsp; {finishes[finish][0]}</p>
             <div>{finishes.map(([name,color],i)=><button key={name} title={name} aria-label={name} aria-pressed={finish===i} onClick={()=>setFinish(i)} style={{background:color}} />)}</div>
             <button onClick={()=>setBag([...bag,finish])}><ShoppingBag size={18} /> Add to bag · ₹8,500</button>
             {bag.length>0 && <button className="shop-bag" onClick={()=>setBag(bag.slice(0,-1))}><CircleCheck size={16}/>{bag.length} in bag · ₹{(bag.length*8500).toLocaleString('en-IN')} · Undo</button>}
         </div>
-        <span className="demo-label">Storefront demo &nbsp; / &nbsp; No real orders</span>
     </section>;
 }

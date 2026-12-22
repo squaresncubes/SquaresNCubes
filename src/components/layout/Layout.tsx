@@ -14,7 +14,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     <div className="grid gap-14 lg:grid-cols-[1.5fr_0.7fr_0.8fr]">
                         <div>
                             <p className="eyebrow mb-6">Begin a conversation</p>
-                            <Link to="/contact" className="display-serif group block max-w-3xl text-5xl leading-[0.96] md:text-7xl">
+                            <Link to="/contact" className="display-title group block max-w-3xl text-5xl leading-[0.96] md:text-7xl">
                                 Let’s shape what’s next.
                                 <ArrowUpRight className="inline-block mb-1 ml-4 shrink-0 text-[#c8aa7c] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={34} />
                             </Link>

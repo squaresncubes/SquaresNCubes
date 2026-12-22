@@ -1,0 +1,126 @@
+.vr-page { overflow: clip; background:#0b0b0a; --gold:#e0bc86; }
+.vr-hero,.vr-session { display:grid; margin:auto; max-width: 1500px; align-items:center; padding-inline:clamp(32px,5vw,80px); }
+.vr-hero { grid-template-columns: 45% 55%; min-height: min(100svh,980px); padding-block: 112px 66px; }
+.vr-intro { z-index:1; position:relative; pointer-events:none; }
+.vr-intro .vr-actions { pointer-events:auto; }
+.vr-page h1 { margin:0 0 30px; font-size:clamp(60px,7.7vw,120px); line-height:.94; }
+.vr-page em { color:var(--gold); }
+.vr-intro > p,.vr-booking > p { font-size:clamp(16px,1.24vw,19px); line-height:1.62; color:#c9c5be; max-width: 445px; text-wrap:pretty; }
+.vr-actions { display:flex; flex-wrap:wrap; gap:10px clamp(16px,2.1vw,35px); align-items:center; margin-top:34px; }
+.vr-actions > *, .vr-back { display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-size:16px; min-height:44px; }
+.vr-actions > :first-child { padding:0 24px; height:56px; background:#efd3a8; color:#211c16; border-radius:99px; font-weight:500; transition:background .25s,transform .25s; }
+.vr-actions > :first-child:hover { background:#ffedd2; transform:translateY(-3px); }
+.vr-actions > :last-child, .vr-back { border-bottom:1px solid #dec6a18c; transition:color .25s; }
+.vr-actions > :last-child:hover,.vr-back:hover { color:var(--gold); }
+.vr-model {
+  position:relative; display:grid; place-items:center; width:122%; margin-left:-9%; aspect-ratio:1.26;
+  isolation:isolate; cursor:pointer; background:radial-gradient(closest-side,#8c552b30,transparent);
+}
+.vr-model:before,.vr-model:after { content:""; position:absolute; z-index:-3; pointer-events:none; }
+.vr-model:before { inset:-26%; background:radial-gradient(ellipse at 54% 52%,#ac7d4a38,transparent 54%); }
+.vr-model:after { inset:72% 14% 4%; background:radial-gradient(ellipse at 50% 65%,#000c,transparent 60%); }
+.vr-model canvas,.vr-model img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.vr-model canvas:not([data-loaded]),.vr-model canvas[data-loaded] + img { opacity:0; }
+.vr-model img { object-fit:contain; }
+.vr-orbit,.vr-orbit i { position:absolute; inset:4% 14%; border-radius:50%; border:1px solid #ffdfae24; pointer-events:none; }
+.vr-orbit { transform: rotate(-27deg); }
+.vr-orbit:before,.vr-orbit:after { position:absolute; content:""; border-radius:50%; }
+.vr-orbit:before { inset:-4%; border:1px dashed #f1ce881e; animation:vr-spin 130s linear infinite; }
+.vr-orbit:after { inset:1%; background:repeating-conic-gradient(#e6bd7c55 0deg .22deg,transparent .25deg 2.5deg); mask:radial-gradient(closest-side,transparent 97%,black 97%); }
+.vr-orbit i { inset:-11%; border-color:#ecc59415; animation:vr-spin 26s linear infinite; }
+.vr-orbit i:last-child { inset:0; animation:vr-spin 19s -7s linear infinite reverse; border:0; }
+.vr-orbit i:after { content:""; width:7px; height:7px; background:#ffe6bf; border-radius:50%; position:absolute; top:-3px; left:50%; box-shadow:0 0 14px 4px #eda95a8c; }
+@keyframes vr-spin { to {transform:rotate(360deg)} }
+.vr-session { position:relative; grid-template-columns:45% 55%; align-items:start; padding-block:clamp(56px,7vw,110px); border-top:1px solid #ead0ae2e; scroll-margin-top:70px; }
+.vr-session h2 { font-size:clamp(52px,6.3vw,94px); line-height:.98; }
+.vr-booking > p { max-width:540px; }
+.vr-booking > p + p { margin-top:16px; }
+.vr-back { font-size:14px; color:#c6b79f; margin-top:28px; border:0; }
+.vr-page :focus-visible,.vr-tour button:focus-visible { outline:2px solid var(--gold,#edca94); outline-offset:3px; }
+html:has(.vr-tour[open]) { overflow:hidden; }
+.vr-tour {
+  position:fixed; margin:0; inset:0; width:100%; height:100%; height:100dvh; max-width:none; max-height:none;
+  background:radial-gradient(ellipse at 50% 50%,#41382d,#100f0e 74%); color:#fff9ef; border:none; padding:0; overflow:hidden;
+}
+.vr-tour::backdrop { background:#0b0b0a; }
+.vr-stage { position:absolute; inset:0; container-type:size; }
+.vr-stage > p { position:absolute; inset:48% 0 auto; text-align:center; }
+.vr-tour canvas,.vr-still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; touch-action:none; cursor:grab; outline:none; }
+.vr-tour canvas:active { cursor:grabbing; }
+.vr-tour .vr-still { cursor:default; }
+.vr-tools,.vr-controls {
+  display:flex; position:absolute; left:0; right:0; pointer-events:none; align-items:center; color:#fff;
+  text-shadow:0 1px 9px #180f02db; padding:clamp(16px,3cqh,36px) max(4%,env(safe-area-inset-right)) clamp(16px,3cqh,36px) max(4%,env(safe-area-inset-left));
+}
+.vr-tools { top:0; justify-content:space-between; padding-top:max(16px,3cqh,env(safe-area-inset-top)); }
+.vr-tools button,.vr-controls div { background:#151411c9; border:1px solid #fff4df52; backdrop-filter:blur(14px); border-radius:40px; pointer-events:auto; }
+.vr-tour button { cursor:pointer; }
+.vr-tools button { width:46px; height:46px; display:grid; place-items:center; }
+.vr-tools button:hover { background:#151411; }
+.vr-controls { bottom:0; flex-direction:column; gap:12px; background:linear-gradient(transparent,#15110fc9); padding-bottom:max(24px,env(safe-area-inset-bottom)); }
+.vr-controls p { display:flex; align-items:center; gap:8px; font-size:14px; background:#151411b3; border-radius:24px; padding:5px 12px; }
+.vr-controls div { display:flex; padding:5px; }
+.vr-controls button { min-height:44px; padding:0 clamp(12px,2vw,32px); border-radius:40px; font-size:15px; transition:background .2s; }
+.vr-controls button:hover { background:#ffffff1c; }
+.vr-controls button[aria-pressed=true] { background:#edd1a7; color:#211c17; }
+@media(max-width:1023px) {
+  .vr-hero,.vr-session { padding-inline:4vw; }
+  .vr-hero { grid-template-columns:48% 52%; min-height:min(85svh,830px); }
+  .vr-actions > * { font-size:14px; }
+  .vr-actions > :first-child { padding:0 16px; height:50px; }
+}
+@media(max-width:767px) {
+  .vr-hero,.vr-session { grid-template-columns:1fr; padding-inline:22px; }
+  .vr-hero { min-height:0; padding-block:94px 44px; gap:8px; }
+  .vr-intro { display:contents; }
+  .vr-page h1 { order:-1; margin:0; font-size:min(14vw,76px); }
+  .vr-model { width:min(110%,480px,49svh); margin:16px 0 4px; justify-self:center; }
+  .vr-intro > p,.vr-booking > p { font-size:15px; line-height:1.55; }
+  .vr-actions { margin-top:16px; gap:12px 18px; }
+  .vr-actions > * { gap:6px; }
+  .vr-session { gap:24px; padding-block:40px; }
+  .vr-session h2 { font-size:clamp(44px,12vw,64px); }
+  .vr-back { margin-top:16px; }
+}
+@media(max-width:365px) {
+  .vr-actions > * { font-size:13px; }
+  .vr-actions > :first-child { padding:0 10px; }
+  .vr-actions { gap:8px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .vr-hero,.vr-session { grid-template-columns:50% 50%; padding-inline:4vw; }
+  .vr-hero { padding-block:76px 24px; gap:0; }
+  .vr-intro { display:block; }
+  .vr-page h1,.vr-session h2 { font-size:min(7vw,56px); margin:0 0 12px; }
+  .vr-page p { font-size:14px; line-height:1.45; }
+  .vr-model { width:108%; margin-left:-4%; }
+  .vr-actions { margin-top:16px; gap:12px; }
+  .vr-actions > :first-child { padding:0 12px; height:44px; }
+  .vr-session { gap:0; }
+}
+/* Rotate only the walkthrough on phones that stay in portrait. Once the
+   browser itself rotates, the normal layout takes over automatically. */
+@media (pointer:coarse) and (orientation:portrait) {
+  .vr-stage {
+    --vr-turned:1;
+    width:100vh; width:100dvh; height:100vw;
+    transform-origin:top left; transform:rotate(90deg) translateY(-100%);
+  }
+  .vr-tools { padding-inline:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-bottom)); padding-top:12px; }
+  .vr-controls { padding-bottom:12px; }
+}
+@container (max-height:540px) {
+  .vr-tools button { width:44px; height:44px; }
+  .vr-controls { gap:7px; padding-top:12px; padding-bottom:max(10px,env(safe-area-inset-bottom)); }
+  .vr-controls p { font-size:12px; }
+  .vr-controls div { padding:3px; }
+  .vr-controls button { padding-inline:clamp(9px,2.4cqw,22px); font-size:14px; }
+}
+@container (max-width:480px) {
+  .vr-controls button { padding-inline:2cqw; font-size:clamp(12px,3.3cqw,14px); }
+  .vr-controls p { font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .vr-orbit::before,.vr-orbit i { animation:none; }
+  .vr-page *, .vr-tour * { transition:none !important; }
+}

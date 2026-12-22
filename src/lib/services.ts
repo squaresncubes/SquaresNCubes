@@ -9,6 +9,49 @@ export type Service = {
     output: string;
 };
 
+export const specialties: Service[] = [
+    {
+        id: 'floor-plans',
+        category: 'Spatial',
+        title: 'Floor Plans',
+        summary: 'We work out how rooms, furniture and circulation fit together before you build.',
+        scope: ['Room sizes and adjacencies', 'Entrances and circulation', 'Furniture layouts', 'Floor-by-floor plans'],
+        stages: ['Measure', 'Sketch', 'Test', 'Refine'],
+        fit: 'New homes, apartment renovations and workplace layouts.',
+        output: 'Floor plans showing room dimensions, openings and furniture positions.',
+    },
+    {
+        id: 'visualisation',
+        category: 'Spatial',
+        title: '3D Visualisation',
+        summary: 'We show how a design will look in three dimensions so you can compare finishes, light and proportions.',
+        scope: ['Building form and scale', 'Interior perspectives', 'Material studies', 'Daylight and lighting views'],
+        stages: ['Model', 'Light', 'Review', 'Render'],
+        fit: 'Clients comparing design options before construction or fit-out.',
+        output: 'Rendered views of the agreed exterior and interior spaces.',
+    },
+    {
+        id: 'lighting',
+        category: 'Spatial',
+        title: 'Lighting Design',
+        summary: 'We balance daylight with lighting for everyday tasks, quiet evenings and architectural details.',
+        scope: ['Daylight assessment', 'Task and ambient lighting', 'Fixture placement', 'Coordination with ceilings and joinery'],
+        stages: ['Study', 'Plan', 'Select', 'Detail'],
+        fit: 'Homes, offices, restaurants and hospitality spaces.',
+        output: 'Lighting layouts, fixture selections and placement details.',
+    },
+    {
+        id: 'furniture',
+        category: 'Spatial',
+        title: 'Custom Furniture',
+        summary: 'We design furniture and built-in storage around the room and the people who use it.',
+        scope: ['Furniture layouts', 'Cabinetry and storage', 'Material and finish selection', 'Joinery details'],
+        stages: ['Measure', 'Design', 'Sample', 'Detail'],
+        fit: 'Rooms that need fitted storage, seating or custom work surfaces.',
+        output: 'Dimensioned drawings with material, finish and joinery details.',
+    },
+];
+
 export const services: Service[] = [
     {
         id: 'websites',
@@ -100,6 +143,7 @@ export const services: Service[] = [
         fit: 'Early-stage developments, growing businesses and projects with several possible layouts.',
         output: 'A feasibility study, alternative layouts and a design brief.',
     },
+    ...specialties,
     {
         id: 'project-delivery',
         category: 'Spatial',
