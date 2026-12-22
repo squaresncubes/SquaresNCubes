@@ -9,49 +9,6 @@ export type Service = {
     output: string;
 };
 
-export const specialties: Service[] = [
-    {
-        id: 'floor-plans',
-        category: 'Spatial',
-        title: 'Floor Plans',
-        summary: 'We work out how rooms, furniture and circulation fit together before you build.',
-        scope: ['Room sizes and adjacencies', 'Entrances and circulation', 'Furniture layouts', 'Floor-by-floor plans'],
-        stages: ['Measure', 'Sketch', 'Test', 'Refine'],
-        fit: 'New homes, apartment renovations and workplace layouts.',
-        output: 'Floor plans showing room dimensions, openings and furniture positions.',
-    },
-    {
-        id: 'visualisation',
-        category: 'Spatial',
-        title: '3D Visualisation',
-        summary: 'We show how a design will look in three dimensions so you can compare finishes, light and proportions.',
-        scope: ['Building form and scale', 'Interior perspectives', 'Material studies', 'Daylight and lighting views'],
-        stages: ['Model', 'Light', 'Review', 'Render'],
-        fit: 'Clients comparing design options before construction or fit-out.',
-        output: 'Rendered views of the agreed exterior and interior spaces.',
-    },
-    {
-        id: 'lighting',
-        category: 'Spatial',
-        title: 'Lighting Design',
-        summary: 'We balance daylight with lighting for everyday tasks, quiet evenings and architectural details.',
-        scope: ['Daylight assessment', 'Task and ambient lighting', 'Fixture placement', 'Coordination with ceilings and joinery'],
-        stages: ['Study', 'Plan', 'Select', 'Detail'],
-        fit: 'Homes, offices, restaurants and hospitality spaces.',
-        output: 'Lighting layouts, fixture selections and placement details.',
-    },
-    {
-        id: 'furniture',
-        category: 'Spatial',
-        title: 'Custom Furniture',
-        summary: 'We design furniture and built-in storage around the room and the people who use it.',
-        scope: ['Furniture layouts', 'Cabinetry and storage', 'Material and finish selection', 'Joinery details'],
-        stages: ['Measure', 'Design', 'Sample', 'Detail'],
-        fit: 'Rooms that need fitted storage, seating or custom work surfaces.',
-        output: 'Dimensioned drawings with material, finish and joinery details.',
-    },
-];
-
 export const services: Service[] = [
     {
         id: 'websites',
@@ -118,7 +75,7 @@ export const services: Service[] = [
         category: 'Spatial',
         title: 'Architecture',
         summary: 'We shape buildings around their site, climate and the daily routines of the people who will use them.',
-        scope: ['Site, climate and orientation studies', 'Plans, elevations and 3D visualisation', 'Façade and material selection', 'Structural and building services coordination'],
+        scope: ['Site, climate and orientation studies', 'Plans, elevations and sections', 'Façade and material selection', 'Structural and building services coordination'],
         stages: ['Listen', 'Plan', 'Resolve', 'Document'],
         fit: 'New homes, villas, commercial buildings and renovations.',
         output: 'A concept book, planning package, coordinated construction drawings and site clarifications.',
@@ -127,31 +84,10 @@ export const services: Service[] = [
         id: 'interiors',
         category: 'Spatial',
         title: 'Interior Design',
-        summary: 'We plan how rooms connect and choose materials, light and furniture to suit the way each space is used.',
-        scope: ['Space planning and circulation', 'Materials, colours and finishes', 'Lighting design', 'Custom furniture and joinery'],
+        summary: 'We plan how rooms connect and choose materials, colours and finishes to suit the way each space is used.',
+        scope: ['Space planning and circulation', 'Materials, colours and finishes', 'Interior detailing'],
         stages: ['Listen', 'Compose', 'Sample', 'Refine'],
         fit: 'Homes, workplaces, hospitality and retail interiors.',
-        output: 'Material studies, 3D views, detail drawings and furniture schedules.',
-    },
-    {
-        id: 'spatial-strategy',
-        category: 'Spatial',
-        title: 'Spatial Strategy',
-        summary: 'We test different ways to use a site or floor plan before you commit to a design or construction budget.',
-        scope: ['Site and floor plan feasibility', 'Movement and room relationships', 'Area requirements and master planning', 'Brand experience and design direction'],
-        stages: ['Audit', 'Map', 'Test', 'Direct'],
-        fit: 'Early-stage developments, growing businesses and projects with several possible layouts.',
-        output: 'A feasibility study, alternative layouts and a design brief.',
-    },
-    ...specialties,
-    {
-        id: 'project-delivery',
-        category: 'Spatial',
-        title: 'Project Delivery',
-        summary: 'We coordinate consultants, trades and suppliers, checking costs and the quality of work on site through to handover.',
-        scope: ['Scope and cost planning', 'Consultant and vendor coordination', 'Site supervision and approvals', 'Defect checks and final handover'],
-        stages: ['Plan', 'Coordinate', 'Inspect', 'Close'],
-        fit: 'Clients who need one point of contact during construction and fit-out.',
-        output: 'A tender package, review records, site reports and a handover checklist.',
+        output: 'Material studies, detail drawings and finish schedules.',
     },
 ];

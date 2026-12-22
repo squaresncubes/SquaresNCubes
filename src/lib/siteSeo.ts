@@ -16,12 +16,6 @@ type Page = {
 const serviceTitles: Record<string, string> = {
   architecture: 'Residential & Commercial Architecture',
   interiors: 'Interior Design for Homes & Businesses',
-  'spatial-strategy': 'Space Planning & Spatial Strategy',
-  'floor-plans': 'Custom Floor Plan Design',
-  visualisation: '3D Architectural Visualisation',
-  lighting: 'Architectural Lighting Design',
-  furniture: 'Custom Furniture & Joinery Design',
-  'project-delivery': 'Construction & Fit-Out Project Management',
   websites: 'Website Design & Development',
   'web-apps': 'Custom Web Application Development',
   'mobile-apps': 'iOS & Android App Development',
@@ -45,7 +39,7 @@ export const pages: Record<string, Page> = {
   '/services': {
     label: 'Services',
     title: 'Architecture & Interior Design Services',
-    description: 'Explore architecture, interiors, floor plans, 3D visualisation and VR walkthroughs, plus website design, app development and AI services from Squares N Cubes.',
+    description: 'Explore architecture, interior design and in-person VR walkthroughs in Hyderabad, plus website design, app development and AI services from Squares N Cubes.',
     image: '/services/social/services.jpg',
   },
   '/contact': {

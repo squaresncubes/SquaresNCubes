@@ -30,54 +30,35 @@ function Layer({index,y=0,children}:{index:number; y?:number; children:ReactNode
     return <group ref={ref}>{children}</group>;
 }
 
-function House({step,delivery}:{step:number;delivery:boolean}) {
-    const level=delivery ? step : 2;
-    const gap=delivery ? 0 : step*1.65;
+function House({step}:{step:number}) {
+    const gap=step*1.65;
     return <>
         <Block p={[0,-.2,0]} s={[6.8,.35,5.5]} c="#716a58"/>
         <Block p={[0,.02,0]} s={[6,.15,4.3]}/>
         {[0,1].map(i=><Layer key={i} index={1+i*3} y={i*(1.5+gap)}>
             <group position={[i ? .42 : -.3,0,0]}>
                 {[-2.18,2.18].map(x=>[-1.5,1.5].map(z=><Block key={x+'-'+z} p={[x,.76,z]} s={[.14,1.52,.14]} c={dark}/>))}
-                {level>0 && <Layer index={0}>
+                <Layer index={0}>
                     <Block p={[-1.42,.76,0]} s={[1.68,1.45,3.4]} c={i?wood:chalk}/>
                     <Block p={[.75,.78,-.46]} s={[2.98,1.46,2.12]} c="#493f34"/>
                     <Block p={[.73,.88,.62]} s={[2.94,1.04,.04]} c={amber}/>
                     {Array.from({length:9},(_,n)=><Block key={n} p={[-.65+n*.36,.78,.67]} s={[.035,1.36,.07]} c={dark}/>)}
                     <Block p={[2.25,.77,-.38]} s={[.08,1.35,2.4]} c={wood}/>
                     {Array.from({length:11},(_,n)=><Block key={n} p={[2.31,.79,-1.48+n*.19]} s={[.18,1.38,.06]} c={dark}/>)}
-                </Layer>}
-                {level===2 && <Layer index={1}>
+                </Layer>
+                <Layer index={1}>
                     <Block p={[-1.06,.8,1.72]} s={[.99,1.37,.08]} c={wood}/>
                     {Array.from({length:8},(_,n)=><Block key={n} p={[-1.56+n*.14,.8,1.8]} s={[.057,1.4,.12]} c="#71452e"/>)}
                     <Block p={[.78,.5,1.65]} s={[2.91,.045,.05]} c={dark}/>
                     {Array.from({length:10},(_,n)=><Block key={n} p={[-.65+n*.32,.28,1.65]} s={[.025,.45,.03]} c={dark}/>)}
-                </Layer>}
+                </Layer>
                 <Layer index={3+i*3} y={gap*.52}><Block p={[0,1.5,0]} s={[5.3,.19,3.95]}/></Layer>
             </group>
         </Layer>)}
-        {level===2 && <Layer index={7}>
+        <Layer index={7}>
             {[0,1,2].map(i=><Block key={i} p={[.68,.11-i*.055,2.12+i*.18]} s={[2,.1,.26]}/>)}
             {[-2.75,2.74].map(x=><Block key={x} p={[x,.24,2.03]} s={[.85,.5,.84]} c="#627059"/>)}
-        </Layer>}
-    </>;
-}
-
-function Neighbourhood({step}:{step:number}) {
-    return <>
-        <Block p={[0,-.19,0]} s={[6.8,.34,6.8]} c="#a7927c"/>
-        {Array.from({length:16},(_,i)=>{
-            const x=i%4,z=Math.floor(i/4);
-            const park=step===1 && (x===1||x===2) && (z===1||z===2);
-            const height=park ? .08 : .38+((x*7+z*3)%5)*.31+(step===2 && x%2===0 ? 1.38 : 0);
-            return <group key={i} position={[(x-1.5)*1.64,0,(z-1.5)*1.64]}>
-                <Block p={[0,0,0]} s={[1.46,.1,1.46]} c={park?'#7e9160':chalk}/>
-                <Layer index={x+z} y={height/2}>
-                    <Block p={[0,.05,0]} s={[x%2?.8:1.08,height,z%2?.78:1.06]} c={park?'#64865d':i%5===0?wood:'#f2e8d7'}/>
-                    {!park && <Block p={[.08,.09+height/2,.06]} s={[.55,.09,.58]} c="#cbbda4"/>}
-                </Layer>
-            </group>;
-        })}
+        </Layer>
     </>;
 }
 
@@ -118,7 +99,6 @@ function Model({id,step}:{id:string;step:number}) {
     const reduced=useReducedMotion();
     const model=useRef<Group>(null);
     const start=useRef<number | null>(null);
-    const city=id==='spatial-strategy';
     useFrame(({clock,invalidate})=>{
         start.current ??=clock.elapsedTime;
         const t=reduced?1:MathUtils.smoothstep(clock.elapsedTime-start.current,0,1.9);
@@ -126,10 +106,10 @@ function Model({id,step}:{id:string;step:number}) {
         if(t<1) invalidate();
     });
     return <group ref={model} scale={Math.min(size.width/10.6,size.height/11)/65}>
-        <group position={[0,city ? -.72 : -1.45,0]}>
-            {city ? <Neighbourhood step={step}/> : id==='interiors' ? <Room step={step}/> :
-                <Layer index={0} y={id==='architecture' ? -step*1.18 : 0}>
-                    <House step={step} delivery={id==='project-delivery'}/>
+        <group position={[0,-1.45,0]}>
+            {id==='interiors' ? <Room step={step}/> :
+                <Layer index={0} y={-step*1.18}>
+                    <House step={step}/>
                 </Layer>}
         </group>
     </group>;
@@ -144,8 +124,6 @@ class ModelBoundary extends Component<{children:ReactNode;fallback:ReactNode}> {
 const studies:Record<string,string[]>={
     architecture:['Assembled','Exploded'],
     interiors:['Linen','Olive','Clay'],
-    'project-delivery':['Structure','Envelope','Handover'],
-    'spatial-strategy':['Courtyard','Park','Towers'],
 };
 export default function Spaces({id}:{id:string}) {
     const [step,setStep]=useState(0);

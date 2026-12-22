@@ -35,7 +35,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     </div>
                     <div className="mt-20 flex flex-col gap-4 border-t hairline pt-6 text-[10px] uppercase tracking-[0.16em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
                         <span className="flex items-center gap-3"><BrandLogo className="footer-brand-logo" />© {new Date().getFullYear()} Squares N Cubes</span>
-                        <span>Architecture · Interiors · Spatial Strategy</span>
+                        <span>Architecture · Interiors · VR Experience</span>
                     </div>
                 </div>
             </footer>

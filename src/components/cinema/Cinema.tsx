@@ -16,6 +16,8 @@ import './Cinema.css';
 
 type Reel = {index:number; strike?:Strike};
 type Projector = ReturnType<typeof projector>;
+const spatialServices=services.filter(service=>service.category==='Spatial');
+const digitalServices=services.filter(service=>service.category==='Digital');
 
 function Film({reel,player,close,details}:{
     reel:Reel;player:Projector;close:()=>void;details:()=>void;
@@ -121,7 +123,7 @@ export default function Cinema(){
 
     function tiles(category:'Spatial'|'Digital') {
         const spatial=category==='Spatial';
-        return services.filter(item=>item.category===category).map((service,position)=>{
+        return (spatial?spatialServices:digitalServices).map((service,position)=>{
             const index=services.indexOf(service);
             return <Link key={service.id} className="reel-tile" aria-haspopup="dialog"
                 to={'/services/'+service.id} state={{fromCatalogue:true}}
@@ -159,7 +161,7 @@ export default function Cinema(){
                     {tiles('Spatial')}
                     <Link className="reel-tile reel-vr" to="/services/vr-experience">
                         <img className="reel-project" src="/services/vr/headset.webp" alt="" loading="lazy"/>
-                        <span className="reel-number" aria-hidden="true">09</span>
+                        <span className="reel-number" aria-hidden="true">{String(spatialServices.length+1).padStart(2,'0')}</span>
                         <span className="reel-caption display-title">VR Experience</span>
                         <span className="reel-play"><Glasses size={21}/></span>
                     </Link>

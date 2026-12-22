@@ -1,8 +1,8 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, LayoutGrid, List, Mail, X } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
-import { services, specialties, type Service } from '../lib/services';
+import { services, type Service } from '../lib/services';
 import { websites } from '../lib/websites';
 import { Devices, WebsiteBadge } from '../components/WebsiteWork';
 import { useReducedMotion } from 'framer-motion';
@@ -15,7 +15,7 @@ const categories = ['All services', 'Digital', 'Spatial'] as const;
 type Category = typeof categories[number];
 
 function inCategory(category: Category) {
-    return services.filter(service => !specialties.includes(service) && (category === 'All services' || service.category === category));
+    return services.filter(service => category === 'All services' || service.category === category);
 }
 
 export function ServiceDetails({ service, close, exit }: { service: Service; close: () => void; exit: () => void }) {
@@ -87,7 +87,7 @@ export function ServicesHero({ original = false, background = false }: { origina
                 <Heading className="services-title display-title">{original ? <>Digital products.<br /><em>Physical spaces.</em></> : <>Architecture<br /><em>&amp; interiors.</em></>}</Heading>
                 <p className="services-copy">{original
                     ? 'From websites and AI models to architecture and interiors, we design for how people live and work.'
-                    : 'We design homes, workplaces and hospitality spaces, from the first floor plan to the final handover.'}</p>
+                    : 'We design homes, workplaces and hospitality spaces. Walk through your design in virtual reality before you build.'}</p>
             </div>
         </section>
     );
@@ -98,6 +98,9 @@ const Cinema = lazy(() => import('../components/cinema/Cinema'));
 export function Services() {
     const [params] = useSearchParams();
     const {serviceId} = useParams();
+    if (serviceId && !services.some(service => service.id === serviceId)) {
+        return <Navigate to="/services" replace />;
+    }
     return !serviceId && params.get('version') === 'a'
         ? <InteractiveServices />
         : <Suspense fallback={<div className="grid h-screen place-items-center" role="status">Preparing the studio…</div>}><Cinema /></Suspense>;

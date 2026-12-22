@@ -5,6 +5,13 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services/:retired(spatial-strategy|lighting|floor-plans|project-delivery|furniture|visualisation)",
+      "destination": "/services",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/contact.js": {
       "maxDuration": 10

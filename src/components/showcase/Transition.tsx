@@ -33,8 +33,7 @@ function fracture({ x, y, surface: { width: w, height: h } }: Impact) {
 const grids: Record<string, Point> = {
     'mobile-apps': [2, 1], 'web-apps': [7, 5], 'ai-models': [14, 10],
     'ui-ux': [1, 7], ecommerce: [9, 1], architecture: [1, 5],
-    interiors: [4, 1], 'spatial-strategy': [6, 6], 'project-delivery': [1, 12],
-    'floor-plans': [6, 4], visualisation: [1, 7], lighting: [6, 1], furniture: [1, 5],
+    interiors: [4, 1],
 };
 
 function panels(id: string, w: number, h: number) {
@@ -55,7 +54,6 @@ function departure(id: string, i: number, x: number, y: number) {
         case 'ecommerce': return [i*33, 'rotateY(-95deg) translateZ(150px)'];
         case 'architecture': return [(4-i)*55, 'translate3d(0,-115vh,-240px) rotateX(76deg)'];
         case 'interiors': return [i*40, `translate3d(${side*55}vw,0,380px) rotateY(${side*35}deg)`];
-        case 'spatial-strategy': return [x*180, `translate3d(0,${(y-.5)*65}vh,-280px) rotateZ(45deg) rotateX(75deg) scale(.2)`];
         default: return [i*23, 'translateX(110vw) skewX(-25deg)'];
     }
 }
